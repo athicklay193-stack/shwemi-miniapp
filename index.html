@@ -1,0 +1,66 @@
+<!doctype html><html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ရွှေမိ Mini App</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#14100a;--card:#211a10;--gold:#e7c463;--ink:#f6ecd4;--mute:#b9a983;--line:#3a2f1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Myanmar","Pyidaungsu","Myanmar Text",system-ui,sans-serif}
+header{padding:14px 16px 6px;font-weight:700;color:var(--gold);font-size:18px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 10px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:999px;font:inherit}
+nav button.on{background:var(--gold);color:#1b1407;border-color:var(--gold);font-weight:700}
+main{padding:4px 12px 90px}.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.t{font-weight:700;color:var(--gold)}.m{color:var(--mute);font-size:14px}
+button.b{border:0;background:var(--gold);color:#1b1407;font:inherit;font-weight:700;padding:9px 14px;border-radius:10px;margin:6px 6px 0 0}
+button.g{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+input,textarea,select{width:100%;background:#17120a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin:4px 0 10px}
+label{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px}.row>*{flex:1}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;background:#000c;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;display:none;z-index:9}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin:4px 6px 0 0}.chip.on{border-color:var(--gold);color:var(--gold);font-weight:700}
+</style></head><body>
+<header>ရွှေမိရွှေဆိုင် · Mini App</header>
+<nav><button data-p="prod" class="on">📦 ပစ္စည်း</button><button data-p="bank">📚 ဇာတ်ညွှန်း</button><button data-p="voice">🎙 အသံ</button><button data-p="say">🔧 အသံထွက်</button><button data-p="help">ℹ️ လမ်းညွှန်</button></nav>
+<main>
+<section id="prod">
+ <div class="c"><div class="t">ပစ္စည်းအချက်အလက် ဖြည့်ရန်</div><div class="m">ဖြည့်ပြီး “စာထုတ်မယ်” နှိပ်ပါ။ ထွက်လာတဲ့စာကို ပစ္စည်းပုံရဲ့ caption အဖြစ် (သို့) ပုံပို့ပြီးနောက် စာအဖြစ် bot ဆီ ပို့ပါ။</div>
+ <label>ပစ္စည်းအမည်</label><input id="p_name" placeholder="နားကပ် ဒီဇိုင်းသစ်">
+ <div class="row"><div><label>အမျိုးအစား</label><select id="p_kind"><option>ရွှေ+ကျောက်</option><option>ရွှေ</option></select></div><div><label>စုစုပေါင်းအလေးချိန် (g)</label><input id="p_g" inputmode="decimal" placeholder="3.6"></div></div>
+ <div class="row"><div><label>ကျောက်ချိန် (g)</label><input id="p_sg" inputmode="decimal" placeholder="0.2"></div><div><label>ကျောက်ဖိုး (ကျပ်)</label><input id="p_sp" inputmode="numeric" placeholder="60000"></div></div>
+ <div class="row"><div><label>အလျော့ (ကျပ်-ပဲ-ရွေး)</label><input id="p_w" placeholder="0-0-4"></div><div><label>လက်ခ (ကျပ်)</label><input id="p_c" inputmode="numeric" placeholder="25000"></div></div>
+ <label>✨ ထူးခြားချက် (ဒီဇိုင်း၊ ကျောက်၊ လက်ရာ၊ အခြေအနေ၊ ဘယ်သူနဲ့လိုက်)</label><textarea id="p_sp2" rows="3" placeholder="ဥပမာ - လက်နဲ့ထွင်းထားတဲ့ ပန်းနွယ်လက်ရာ၊ ကျောင်းဆရာမလေးတွေ နေ့စဉ်ဝတ်ဖို့ ပေါ့ပါး"></textarea>
+ <button class="b" id="p_go">စာထုတ်မယ်</button>
+ <textarea id="p_out" rows="7" readonly style="display:none"></textarea><button class="b g" id="p_copy" style="display:none">📋 ကူးယူမယ်</button></div>
+</section>
+<section id="bank" hidden><div class="c"><div class="t" id="b_head">…</div><div class="m">📌 နှိပ်ထားတာက နောက်ထုတ်မယ့် ဇာတ်လမ်းကြော်ငြာမှာ ထိပ်ဆုံးက ပေါ်ပါမယ်။ ဗီဒီယိုထုတ်ပြီးတာ ပြန်မပေါ်ပါ။</div><button class="b g" id="b_more">➕ အသစ် ၅ ခု (AI)</button><button class="b g" id="b_sheet">📄 Google Sheet</button></div><div id="b_list"></div><div class="c"><div class="t">သုံးပြီး</div><div id="b_used" class="m"></div></div></section>
+<section id="voice" hidden><div class="c"><div class="t">မူလအသံ</div><div id="v_list"></div></div><div class="c"><div class="t">အမြန်နှုန်း</div><span class="chip" data-sp="0.92">🐢 နှေး</span><span class="chip" data-sp="1">▶️ ပုံမှန်</span><span class="chip" data-sp="1.08">🐇 မြန်</span></div>
+ <div class="c"><div class="t">အသံစမ်း</div><textarea id="v_text" rows="2" placeholder="ဒီနားကပ်လေးက [ရပ်] လှလိုက်တာနော်"></textarea><button class="b" id="v_test">🔊 Telegram ထဲ အသံပို့မယ်</button></div></section>
+<section id="say" hidden><div class="c"><div class="t">အသံထွက် ပြင်ရန်</div><div class="m">ဘယ်ဘက် ရေးပုံ၊ ညာဘက် ဖတ်စေချင်တဲ့အသံ (မြန်မာစာလုံးနဲ့)</div><div class="row"><input id="s_k" placeholder="နားကပ်"><input id="s_v" placeholder="နဂပ်"></div><button class="b" id="s_add">ထည့်မယ်</button></div><div id="s_list"></div></section>
+<section id="help" hidden><div class="c"><div class="t">အသုံးပြုပုံ</div><div class="m">၁။ ပစ္စည်းပုံကို bot ဆီပို့ (caption မှာ 📦 ကထုတ်တဲ့စာ ထည့်)<br>၂။ bot က ထူးခြားချက် မေးရင် စာတစ်ကြောင်း ပြန်ရိုက်<br>၃။ /post → Preview → 🎙 ကြော်ငြာဗီဒီယို<br>၄။ 🎭 အသံပါ / 🎵 တီးလုံး / 🎧 Podcast ရွေး → ဇာတ်ညွှန်းရွေး → 🎬<br>ဗီဒီယိုထုတ်တာ၊ Facebook တင်တာကို Telegram ခလုတ်နဲ့ပဲ အတည်ပြုရပါတယ် (ငွေကုန်တဲ့အဆင့်မို့)။</div></div></section>
+</main><div id="toast"></div>
+<script>
+const Q=new URLSearchParams(location.search),TK='__TK__'.length>8&&'__TK__'.indexOf('_TK_')<0?'__TK__':(Q.get('tk')||''),API=Q.get('api')||'';
+const tg=window.Telegram&&Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',ms||2600)}
+function call(op,args){const body=JSON.stringify({t:'app',tk:TK,op:op,args:args||{}});
+ if(window.google&&google.script&&google.script.run)return new Promise((ok,no)=>google.script.run.withSuccessHandler(r=>ok(JSON.parse(r))).withFailureHandler(e=>no(e)).appRun(body));
+ if(!API)return Promise.reject(new Error('api မရှိပါ'));return fetch(API,{method:'POST',body:body}).then(r=>r.json())}
+let ST=null;
+function draw(){if(!ST)return;
+ $('b_head').textContent='အသင့် '+ST.ready.length+' ခု · သုံးပြီး '+ST.used.length+' ခု';
+ $('b_list').innerHTML=ST.ready.map(p=>'<div class="c"><div class="t">'+(p.pin?'📌 ':'')+esc(p.id)+' · '+esc(p.t)+'</div><div class="m">📅 '+esc(p.dt||'—')+(p.day?' ('+esc(p.day)+')':'')+'</div><div>'+esc(p.s)+'</div><div class="m">💎 '+esc(p.j)+'</div><button class="b '+(p.pin?'':'g')+'" data-pin="'+esc(p.id)+'">'+(p.pin?'ရွေးထားပြီး':'📌 ဒါကို ရွေးမယ်')+'</button></div>').join('');
+ $('b_used').innerHTML=ST.used.map(p=>esc(p.id)+' · '+esc(p.ud||'')+' · '+esc(p.t)+(p.d?' · D'+esc(p.d):'')).join('<br>')||'— မရှိသေးပါ —';
+ $('v_list').innerHTML=ST.voices.map(v=>'<span class="chip '+(v.id===ST.voice?'on':'')+'" data-v="'+esc(v.id)+'">'+esc(v.name)+'</span>').join('')+'<div class="m" style="margin-top:8px">'+ST.voices.map(v=>esc(v.name)+' — '+esc(v.note)).join('<br>')+'</div>';
+ document.querySelectorAll('[data-sp]').forEach(e=>e.classList.toggle('on',Math.abs(+e.dataset.sp-ST.speed)<0.03));
+ const ks=Object.keys(ST.fixes);$('s_list').innerHTML='<div class="c"><div class="t">ကိုယ်ထည့်ထားတာ '+ks.length+' ခု</div>'+(ks.map(k=>'<div class="row" style="align-items:center"><div>'+esc(k)+' → '+esc(ST.fixes[k])+'</div><button class="b g" style="flex:0 0 auto" data-del="'+esc(k)+'">ဖျက်</button></div>').join('')||'<div class="m">မရှိသေးပါ</div>')+'<div class="m">ပါပြီးသား: မြန်မာ '+ST.nfix+' လုံး၊ အင်္ဂလိပ် '+ST.nen+' လုံး</div></div>'}
+function act(op,args,msg){toast('လုပ်နေပါတယ်…',20000);return call(op,args).then(r=>{if(!r.ok)throw new Error(r.err||'မရပါ');if(r.state)ST=r.state;draw();toast(r.msg||msg||'ရပါပြီ');return r}).catch(e=>toast('⚠️ '+(e.message||e),5000))}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.p)};
+document.body.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.pin)act('pin',{id:t.dataset.pin});else if(t.dataset.v)act('voice',{id:t.dataset.v});else if(t.dataset.sp)act('speed',{v:+t.dataset.sp});else if(t.dataset.del)act('fixDel',{k:t.dataset.del})});
+$('b_more').onclick=()=>act('more',{},'ထည့်ပြီးပါပြီ');$('b_sheet').onclick=()=>{if(ST&&ST.sheet){tg&&tg.openLink?tg.openLink(ST.sheet):window.open(ST.sheet)}else toast('Sheet မရှိသေးပါ')};
+$('v_test').onclick=()=>{const x=$('v_text').value.trim();if(x)act('sayTest',{text:x},'Telegram ထဲ ပို့နေပါတယ်')};
+$('s_add').onclick=()=>{const k=$('s_k').value.trim(),v=$('s_v').value.trim();if(k&&v)act('fixAdd',{k:k,v:v}).then(r=>{if(r&&r.ok){$('s_k').value='';$('s_v').value=''}})};
+$('p_go').onclick=()=>{const v=id=>$(id).value.trim(),L=[];if(!v('p_name')||!v('p_g')){toast('အမည်နဲ့ အလေးချိန် ဖြည့်ပါ');return}
+ L.push(v('p_name'));L.push($('p_kind').value+' '+v('p_g')+'g');if(v('p_sg'))L.push('ကျောက် '+v('p_sg')+'g');if(v('p_sp'))L.push('ကျောက်ဖိုး '+v('p_sp'));if(v('p_w'))L.push('အလျော့ '+v('p_w'));if(v('p_c'))L.push('လက်ခ '+v('p_c'));if(v('p_sp2'))L.push('ထူးခြားချက် - '+v('p_sp2'));
+ const o=$('p_out');o.value=L.join('\n');o.style.display='block';$('p_copy').style.display='inline-block'};
+$('p_copy').onclick=()=>{const o=$('p_out');o.select();try{navigator.clipboard.writeText(o.value).then(()=>toast('ကူးပြီးပါပြီ — bot ဆီ ပုံနဲ့အတူ ပို့ပါ'),()=>{document.execCommand('copy');toast('ကူးပြီးပါပြီ')})}catch(e){document.execCommand('copy');toast('ကူးပြီးပါပြီ')}};
+call('state').then(r=>{if(r.ok){ST=r.state;draw()}else toast('⚠️ '+(r.err||'ဝင်ခွင့်မရပါ — Telegram က 📱 ခလုတ်ကို ပြန်နှိပ်ပါ'),8000)}).catch(e=>toast('⚠️ '+(e.message||e),8000));
+</script></body></html>
