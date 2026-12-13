@@ -52,7 +52,7 @@ label{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px}.row>*{flex:1}
 <section id="pc" hidden>
  <div class="c"><div class="t">🖥 ဆိုင်ကွန်ပျူတာ (Gemini / Flow)</div><div id="pc_st" class="m">…</div>
   <div class="row"><button class="b g" id="pc_ref">🔄 ပြန်ကြည့်</button><button class="b g" id="pc_tog">⏸ ရပ်ထားမယ်</button></div>
-  <div class="m" style="margin-top:6px">✨ Gemini က ကွန်ပျူတာက Send ကိုယ်တိုင်နှိပ်ပါတယ်။ 🌊 Flow က “👉 Generate စောင့်” ဖြစ်ရင် ကွန်ပျူတာမှာ ➜ နှိပ်ပေးရပါမယ်။</div></div>
+  <div class="m" style="margin-top:6px">✨ Gemini က ကွန်ပျူတာက Send ကိုယ်တိုင်နှိပ်ပါတယ်။ 🌊 Flow က “👉 စောင့်” ဖြစ်ရင် ကွန်ပျူတာမှာ ➜ (Generate) နှိပ်ပေးရပါမယ်။ 🎵 TikTok က TikTok Studio မှာ ဗီဒီယို/ပုံနဲ့ စာ ဖြည့်ပြီးရင် Post ကို ကိုယ်တိုင် နှိပ်ပေးရပါမယ်။</div></div>
  <div class="c"><div class="t">တန်းစီထဲက အလုပ်</div><div id="pc_jobs" class="m">…</div></div>
 </section>
 <section id="prod" hidden>
@@ -85,6 +85,7 @@ label{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px}.row>*{flex:1}
 <b>📸 Post</b> — ပစ္စည်းပုံ/ဗီဒီယို ပို့ → /post → အလေးချိန်/ထူးခြားချက် မေးရင် ဖြေ → Preview → ✅ နှိပ်မှ တင်ပါတယ်။ ပစ္စည်းအချက်အလက်ကို 📦 tab မှာ ဖြည့်ပြီး 📤 ပို့လို့ရပါတယ်။<br><br>
 <b>🖼 ပုံ AI</b> — ပုံ ပို့ (ဒီက 🖼 tab သို့ Caption /pai) → ပုံစံရွေး (✨ ပိုလှ · 🎨 Studio · ⬜ အဖြူ · 🌿 lifestyle · 🤍 ဝတ်ဆင်) → ✨ Gemini / 🌊 Flow (credit မကုန်) သို့ GPT / Nano Banana (ဈေးပြ) → ပြီးရင် ➕ Post ထဲ ထည့်။<br><br>
 <b>🎬 ဗီဒီယို AI</b> — ဗီဒီယို ပို့ (🎬 tab သို့ Caption /vai) → 🎨 ပိုလှအောင် · ➕ ၅ စက္ကန့်ဆက် · ✨ Gemini (ကြည့်ပြီး Veo 8s) · 🌊 Flow Veo 8s · 📤 ဒီအတိုင်း Post။ ပစ္စည်းပုံကို ဗီဒီယိုလို လှုပ်ရှားစေချင်ရင် 🎞 ပုံထည့်ပါ။<br><br>
+<b>🎵 TikTok</b> — 🚀 အားလုံးတင်ရင် (⏰ ၁၉:၃၀ အပါအဝင်) TikTok ပါ ပါပါတယ်။ Preview ⋯ မှာ 🎵 TikTok ပဲ၊ AI ပုံ/ဗီဒီယို အောက်မှာ 🎵 ခလုတ်လည်း ရှိပါတယ်။ ဆိုင်ကွန်ပျူတာက TikTok Studio မှာ တင်ပြီး စာဖြည့်ပေးပါတယ် — Post ကို လူကိုယ်တိုင် နှိပ်ရပါတယ်။<br><br>
 <b>🎙 /dub</b> — ဗီဒီယိုကို Caption /dub နဲ့ ပြောစေချင်တဲ့စာ ရေးပြီး ပို့။<br><br>
 <b>🖥 ကွန်ပျူတာ</b> — Gemini/Flow အလုပ်တွေ ဆိုင်ကွန်ပျူတာက ယူထုတ်ပါတယ် (Chrome + Shwe Mi Flow Helper ဖွင့်ထားရ)။ ၁၅ မိနစ်ကျော် မယူရင် bot က သတိပေးပြီး API နဲ့ ထုတ်ဖို့ ခလုတ်ပေးပါတယ်။<br><br>
 <b>💵 ငွေ</b> — ငွေကုန်တဲ့ခလုတ်တိုင်း ဈေးပြပါတယ်၊ တစ်ခါနှိပ်ရင် တစ်ခါပဲ အလုပ်လုပ်ပါတယ်။ နေ့စဉ် ကန့်သတ်ချက်ကို 🏠 မှာ ပြောင်းပါ။<br><br>
@@ -144,7 +145,7 @@ const GS=!!(window.google&&google.script&&google.script.run);if((!TK&&!INIT)||(!
 // ---- v59: Today, Photo AI, Video AI, Shop PC (the script hands over the bot's own buttons; a press here = the same press in Telegram)
 let AI=null;const MMK=n=>Number(n).toLocaleString('en-US');
 const ago=t=>{const m=Math.round((Date.now()-(+t||0))/60000);return m<1?'ခုနက':m<60?MMN(m)+' မိနစ်က':m<1440?MMN(Math.round(m/60))+' နာရီက':MMN(Math.round(m/1440))+' ရက်က'};
-const JST={wait:'⏳ စောင့်',taken:'🖥 ယူပြီး',ready:'👉 Generate/Send စောင့်',gen:'🎬 ထုတ်နေ'};
+const JST={wait:'⏳ စောင့်',taken:'🖥 ယူပြီး',ready:'👉 Generate/Send/Post စောင့်',gen:'🎬 ထုတ်နေ'};
 function goTab(p){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));document.querySelectorAll('main section').forEach(x=>x.hidden=x.id!==p);window.scrollTo(0,0)}
 function kbHtml(rows){return '<div class="kb">'+rows.map(r=>r.map(b=>'<button class="'+(/\$/.test(b.t)?'paid':'')+(/^❌/.test(b.t)?' x':'')+'" data-cb="'+esc(b.cb)+'">'+esc(b.t)+'</button>').join('')).join('')+'</div>'}
 function drawAi(){
@@ -156,7 +157,7 @@ function drawAi(){
  const cnt=st=>P.jobs.filter(j=>j.st===st).length;
  const line=seen+'<br>တန်းစီ: '+(P.paused?'<span class="warn">⏸ ရပ်ထား</span>':'▶️ ဖွင့်ထား')+' · စောင့် '+MMN(cnt('wait'))+' · ယူပြီး '+MMN(cnt('taken')+cnt('ready'))+' · ထုတ်နေ '+MMN(cnt('gen'));
  $('h_pc').innerHTML=line;$('pc_st').innerHTML=line;$('pc_tog').textContent=P.paused?'▶️ ပြန်စမယ်':'⏸ ရပ်ထားမယ်';
- $('pc_jobs').innerHTML=P.jobs.length?P.jobs.map(j=>'<div class="job"><span class="st">'+esc(JST[j.st]||j.st)+'</span>'+(j.app==='gemini'?'✨ Gemini':'🌊 Flow')+' · '+esc(j.line)+'<div class="m">'+MMN(j.min)+' မိနစ်က'+(j.mine?'':' · တခြားဝန်ထမ်း')+'</div>'+(j.st!=='gen'?'<button class="b g" data-gfdel="'+esc(j.id)+'">🗑 ဖျက်</button>':'')+'</div>').join(''):'တန်းစီထဲ အလုပ် မရှိပါ';
+ $('pc_jobs').innerHTML=P.jobs.length?P.jobs.map(j=>'<div class="job"><span class="st">'+esc(JST[j.st]||j.st)+'</span>'+(j.app==='gemini'?'✨ Gemini':j.app==='tiktok'?'🎵 TikTok':'🌊 Flow')+' · '+esc(j.line)+'<div class="m">'+MMN(j.min)+' မိနစ်က'+(j.mine?'':' · တခြားဝန်ထမ်း')+'</div>'+(j.st!=='gen'?'<button class="b g" data-gfdel="'+esc(j.id)+'">🗑 ဖျက်</button>':'')+'</div>').join(''):'တန်းစီထဲ အလုပ် မရှိပါ';
  const A=AI.pai;$('pa_last').innerHTML=A?'<div class="c"><div class="t">နောက်ဆုံး ပုံ ('+esc(ago(A.at))+')</div>'+(A.note?'<div class="m">📝 '+esc(A.note)+'</div>':'')+
   '<div class="m" style="margin-top:6px">၁။ ပုံစံ'+(A.lookName?' — ရွေးထား: <b>'+esc(A.lookName)+'</b>':' ရွေးပါ')+'</div>'+kbHtml(A.looks)+
   (A.engs&&A.engs.length?'<div class="m" style="margin-top:10px">၂။ ဘယ်နဲ့ ထုတ်မလဲ</div>'+kbHtml(A.engs):'')+
@@ -172,6 +173,7 @@ let busyCb={};
 async function press(btn){const cb=btn.dataset.cb,t=btn.textContent;if(busyCb[cb])return;
  if(/\$/.test(t)&&!(await askOk('ငွေကုန်ပါမယ်: '+t+'\nဆက်ထုတ်မလား?')))return;
  if(/\|add\|/.test(cb)&&!(await askOk('ဒါကို Post ထဲ ထည့်မလား? (ပြီးရင် Telegram မှာ /post နှိပ်ရ)')))return;
+ if(/^g\|tt\|/.test(cb)&&!(await askOk('TikTok ကို တင်ဖို့ ဆိုင်ကွန်ပျူတာ တန်းစီထဲ ထည့်မလား? (TikTok Studio မှာ Post ကို လူကိုယ်တိုင် နှိပ်ရ)')))return;
  busyCb[cb]=1;btn.classList.add('used');toast('📨 ပို့နေပါတယ်… ရလဒ်က Telegram chat ထဲ ရောက်လာပါမယ်',8000);
  const req=call('cb',{cb:cb}).then(r=>{if(r&&r.ai){AI=r.ai;drawAi()}if(r&&!r.ok)toast('⚠️ '+(r.err||'မရပါ'),6000)}).catch(()=>{});
  await Promise.race([req,new Promise(ok=>setTimeout(ok,6000))]);setTimeout(()=>{busyCb[cb]=0;refreshAi()},2500)}
