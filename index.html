@@ -35,6 +35,7 @@ label{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px}.row>*{flex:1}
 .nd.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.35)}.nd.ok{border-color:#4d8a57}.nd.gen{border-color:#d98b3a}.nd.fail{border-color:#b5533c}
 .nd .po{position:absolute;right:-9px;top:50px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid #120e08;cursor:crosshair}
 #stu.cv #su_flow .sc{display:none}#stu.cv #su_flow .sc.sel{display:block;position:fixed;right:10px;top:64px;width:390px;max-width:94vw;max-height:calc(100vh - 80px);overflow:auto;z-index:20;box-shadow:0 8px 30px #000}#stu.cv .flow .sc::after{content:""}
+.sc input[data-vo]{margin:0 0 6px;font-size:14px}.cut{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;margin:4px 0}.cut input{width:62px;margin:0;padding:5px}.cut select{width:auto;margin:0;padding:5px}.cut button{border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px}
 .sc.gen{border-color:#d98b3a}.sc.okc{border-color:#4d8a57}.sc.bad{border-color:#b5533c}
 @media(min-width:900px){main{max-width:1320px;margin:0 auto}.flow .sc::after{content:"→";position:absolute;right:-9px;top:44%;color:var(--gold);font-weight:700}.flow .sc:last-child::after{content:""}}
 </style></head><body>
@@ -62,7 +63,8 @@ label{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px}.row>*{flex:1}
  <div id="su_body" hidden>
   <div class="c"><div class="t" id="su_title"></div>
    <div class="m">① ပစ္စည်းပုံ — AI ဗီဒီယိုတိုင်းက တကယ့်ပစ္စည်းပုံကနေ စပါတယ် (ဒီဇိုင်း မပြောင်းအောင်)။ ၆ ပုံအထိ။</div>
-   <div id="su_ph" class="phs"></div><input type="file" id="su_pf" accept="image/*" multiple></div>
+   <div id="su_ph" class="phs"></div><input type="file" id="su_pf" accept="image/*" multiple>
+   <button class="b" id="su_quick">⚡ တစ်ချက်နှိပ် ဗီဒီယို (အခမဲ့)</button><div class="m">ပစ္စည်းပုံတွေကို ဇူးမ်အခန်းလုပ်၊ AI စာတန်း၊ သီချင်း၊ အဆုံးကတ် ထည့်ပြီး တစ်ခါတည်း ဆက်ပေးပါမယ် (၂ မိနစ်ခန့်)။ ပြီးမှ အခန်းတစ်ခုချင်း ပြင်လို့ရပါတယ်။</div></div>
   <div class="c"><div class="t">👤 ဇာတ်ကောင်များ (မော်ဒယ်)</div><div class="m">မော်ဒယ်ကို တစ်ခါ ဖန်တီးထားရင် အခန်းတိုင်း၊ project တိုင်းမှာ မျက်နှာတူ ပြန်သုံးလို့ရပါတယ် (၆ ယောက်အထိ)။ AI က ဖန်တီးတဲ့သူ (သို့) ခွင့်ပြုထားတဲ့ ကိုယ့်ဆိုင်မော်ဒယ်ရဲ့ ပုံပဲ သုံးပါ — ထင်ရှားသူ/အခြားသူရဲ့ပုံ မသုံးပါနဲ့။</div>
    <div id="su_cast" class="phs"></div>
    <input id="su_cn" maxlength="24" placeholder="နာမည် (ဥပမာ - မမြ)"><textarea id="su_cd" rows="2" maxlength="300" placeholder="ဘယ်လိုပုံစံလဲ (ဥပမာ - အသက် ၂၅ လောက်၊ ဆံပင်ရှည်၊ အသားညိုညို၊ ပြုံးချိုချို) — မရေးလည်းရ"></textarea>
@@ -75,13 +77,15 @@ label{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px}.row>*{flex:1}
   <div class="c"><div class="t">③ ဆက်ပြီး ဗီဒီယိုတစ်ခုတည်း လုပ်</div><div class="m" id="su_sum"></div>
    <div class="t" style="margin-top:8px">💬 စာတန်း</div><div class="m">အခန်းတစ်ခုချင်းရဲ့ 💬 အကွက်မှာ ရေးပါ (သို့) AI ကို ရေးခိုင်းပါ။ ပစ္စည်းကို မဖုံးအောင် အောက်ခြေ/အပေါ် မှာပဲ ပေါ်ပါတယ်။ ဈေးနှုန်း မထည့်ပါနဲ့။</div>
    <button class="b g" id="su_caps">✨ AI က စာတန်း ရေးပေး</button><span class="chip" data-cp="b">⬇️ အောက်မှာ</span><span class="chip" data-cp="t">⬆️ အပေါ်မှာ</span>
+   <div class="t" style="margin-top:12px">🎙 အသံနောက်ခံ (Nara)</div><div class="m">အခန်းတစ်ခုချင်းရဲ့ 🎙 အကွက်မှာ ရေးပါ (သို့) AI ကို ရေးခိုင်းပါ။ စာက အခန်းအစကနေ စဖတ်ပါမယ် — အခန်းထက် မရှည်အောင် တိုတိုရေးပါ။ ဈေးနှုန်း မထည့်ပါနဲ့။</div><div class="row"><div><select id="su_nv"></select></div><div><button class="b g" id="su_vo" style="margin:0">✨ AI က အသံစာ ရေးပေး</button></div></div>
+   <label><input type="checkbox" id="su_logo" style="width:auto;margin-right:6px">ဆိုင် logo အမှတ်အသားလေး ထောင့်မှာ ထည့်မယ်</label>
    <div class="t" style="margin-top:12px">🎬 အခန်းကူးပုံ</div><span class="chip" data-fx="">✂️ တန်းဖြတ်</span><span class="chip" data-fx="fade">🌫 ဖြည်းဖြည်းကူး (fade)</span>
    <div class="t" style="margin-top:12px">🏁 အဆုံးကတ်</div><div class="m">ဆိုင် logo၊ နာမည်နဲ့ ဖိတ်ခေါ်စာတစ်ကြောင်း ပါတဲ့ နောက်ဆုံးအခန်း (၄ စက္ကန့်)။ ဖုန်းနံပါတ် ထည့်လို့ရ၊ ဈေးနှုန်း မထည့်ပါနဲ့။</div><input id="su_et" maxlength="60" value="ဆိုင်ကို လာခဲ့ပါနော်"><button class="b g" id="su_end">🏁 အဆုံးကတ် ထည့်မယ်</button>
    <div class="t" style="margin-top:12px">📌 Template သိမ်း</div><div class="m">ဒီ project ရဲ့ အခန်းစာ၊ စာတန်း၊ မော်ဒယ်၊ သီချင်း၊ အခန်းကူးပုံကို နောက်တစ်ခါ ပြန်သုံးဖို့ သိမ်းထားနိုင်ပါတယ် (ပုံ/clip မပါ · ၈ ခုအထိ)။ သိမ်းပြီးရင် အပေါ်က Template စာရင်းထဲ ပေါ်ပါမယ်။</div><input id="su_tn" maxlength="30" placeholder="Template နာမည်"><button class="b g" id="su_tsv">💾 Template အဖြစ် သိမ်း</button><div id="su_tpls"></div>
    <div class="t" style="margin-top:12px">🎵 နောက်ခံသီချင်း</div><div id="su_tunes"></div>
    <label>ကိုယ်ပိုင်သီချင်း ထည့်ရန် (mp3 / m4a · ၁၀MB အောက် · ၅ ပုဒ်အထိ သိမ်းထားပေးပါမယ်)</label><input type="file" id="su_mf" accept="audio/*,.mp3,.m4a,.wav">
    <label><input type="checkbox" id="su_snd" style="width:auto;margin-right:6px">clip တွေရဲ့ မူရင်းအသံလည်း ထားမယ် (သီချင်းကို တိုးပေးပါမယ်)</label><br>
-   <button class="b" id="su_join">🎞 အားလုံး ဆက်မယ်</button><div id="su_out"></div></div>
+   <button class="b" id="su_join">🎞 အားလုံး ဆက်မယ်</button><div id="su_out"></div><div id="su_cp" class="kb" hidden><button data-cpy="1:1">📐 1:1 မိတ္တူ (Facebook)</button><button data-cpy="x">📐 အလျား/ဒေါင် မိတ္တူ</button></div></div>
  </div>
 </section>
 <section id="pai" hidden>
@@ -178,9 +182,10 @@ function suDraw(){$('su_body').hidden=!SU;if(!SU)return;
  const CAST=(SU.cast||[]),COK=CAST.filter(m=>m.st==='ok'&&m.th);
  $('su_cast').innerHTML=CAST.map(m=>'<span class="rm cm">'+(m.th?'<img src="'+esc(m.th)+'">':'<img>')+'<span data-cdl="'+esc(m.id)+'">✕</span><div class="m">'+esc(m.n)+(m.st==='gen'?' ⏳':m.st==='fail'?' ⚠️':'')+'</div>'+(m.st!=='ok'&&m.msg?'<div class="m">'+esc(m.msg)+'</div>':'')+'</span>').join('')||'<span class="m">မော်ဒယ် မရှိသေးပါ</span>';
  $('su_flow').innerHTML=SU.scenes.map((x,i)=>{const gen=x.st==='gen',ig=x.ist==='gen';
-  return '<div class="c sc '+(gen?'gen':x.st==='ok'?'okc':x.st==='fail'?'bad':'')+(x.k===CV.sel?' sel':'')+'" data-k="'+esc(x.k)+'"><div class="hd"><b>အခန်း '+(i+1)+' · '+(x.st==='ok'&&x.dur?Math.round(x.dur):x.sec)+'s</b><button data-mv="-1">↑</button><button data-mv="1">↓</button><button data-rm="1">✕</button></div>'+
+  return '<div class="c sc '+(gen?'gen':x.st==='ok'?'okc':x.st==='fail'?'bad':'')+(x.k===CV.sel?' sel':'')+'" data-k="'+esc(x.k)+'"><div class="hd"><b>အခန်း '+(i+1)+' · '+(x.st==='ok'&&x.dur?Math.round(x.dur):x.sec)+'s</b><button data-dup="1">⧉</button><button data-mv="-1">↑</button><button data-mv="1">↓</button><button data-rm="1">✕</button></div>'+
    '<textarea rows="2" data-my="1">'+esc(x.my)+'</textarea>'+
    '<input data-cap="1" maxlength="60" placeholder="💬 စာတန်း — ဗီဒီယိုပေါ်မှာ ပေါ်မယ့်စာ (မထည့်လည်းရ)" value="'+esc(x.cap||'')+'">'+
+   '<input data-vo="1" maxlength="160" placeholder="🎙 အသံစာ — Nara က ဖတ်ပေးမယ့်စာ (မထည့်လည်းရ)" value="'+esc(x.vo||'')+'">'+
    (SU.photos.length?'<div class="phs">'+SU.photos.map((u,j)=>'<img src="'+esc(u)+'" data-ph="'+j+'" class="'+(j===x.ph?'on':'')+'">').join('')+'</div>':'')+
    '<div class="m">🖼 အစပုံ'+(x.im?'':' — မထည့်ရင် ပစ္စည်းပုံကနေ စပါမယ်')+'</div>'+
    (COK.length?'<div><span class="chip '+(x.who?'':'on')+'" data-who="">✋ လက်/လည်ပင်းပဲ</span>'+COK.map(m=>'<span class="chip '+(x.who===m.id?'on':'')+'" data-who="'+esc(m.id)+'">👤 '+esc(m.n)+'</span>').join('')+'</div>':'')+
@@ -189,10 +194,12 @@ function suDraw(){$('su_body').hidden=!SU;if(!SU)return;
    '<div class="kb">'+(ig?'<button data-imd="1" class="x">⏹ ပုံ ရပ်မယ်</button>':'<button data-im="gem">🎨 AI အစပုံ · Gemini (အခမဲ့)</button><button data-im="nb" class="paid">🎨 AI အစပုံ · API ~$'+(SU.imgUsd||0.04).toFixed(2)+'</button><button data-imu="1">⬆️ အစပုံ တင်</button>')+'</div>'+
    (x.u?'<video src="'+esc(x.u)+'" poster="'+esc(x.th)+'" controls playsinline preload="none"></video>':'')+
    '<div class="m"><span class="st '+(x.st==='ok'?'ok':x.st==='fail'?'warn':'')+'">'+SUST[x.st||'']+'</span>'+esc(x.msg||'')+'</div>'+
+   (x.st==='ok'&&x.u&&!x.end?'<div class="cut">✂️ <input data-ca="1" type="number" min="0" step="0.5" value="'+(x.cut?x.cut[0]:0)+'"> မှ <input data-cb="1" type="number" min="1" step="0.5" value="'+(x.cut?x.cut[1]:(x.odur||x.dur||x.sec))+'"> စက္ကန့်ထိ <select data-cs="1">'+[[0.5,'🐢 0.5x'],[1,'1x'],[1.5,'1.5x'],[2,'🐇 2x']].map(o=>'<option value="'+o[0]+'"'+((x.cut?x.cut[2]:1)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><button data-cut="1">ဖြတ်</button>'+(x.cut?'<button data-cut="0">မူရင်း</button>':'')+'</div>':'')+
    '<div class="kb">'+(gen?'<button data-stop="1" class="x">⏹ ရပ်မယ်</button>':'<button data-still="4">🖼 ပုံငြိမ်+ဇူးမ် 4s (အခမဲ့)</button><button data-still="6">🖼 ပုံငြိမ်+ဇူးမ် 6s (အခမဲ့)</button><button data-up="1">⬆️ ကိုယ့် clip တင်</button><button data-g="gem">✨ Gemini (အခမဲ့)</button><button data-g="flow">🌊 Flow (10 credits)</button><button data-g="vb" class="paid">⚡ VidBudget ~$'+SU.usd.toFixed(2)+'</button>')+'</div></div>'}).join('');
  $('su_tunes').innerHTML='<div class="tune"><span class="chip '+(SU.music?'':'on')+'" data-tn="">🔇 သီချင်း မထည့်</span></div>'+SU.tunes.map(m=>'<div class="tune"><span class="chip '+(SU.music===m.id?'on':'')+'" data-tn="'+esc(m.id)+'">'+esc(m.n)+(m.dur?' · '+m.dur+'s':'')+'</span>'+(m.u?'<audio controls preload="none" src="'+esc(m.u)+'"></audio>':'')+(m.b?'':'<button class="b g" style="margin:0;padding:4px 10px" data-td="'+esc(m.id)+'">ဖျက်</button>')+'</div>').join('');
  $('su_tpls').innerHTML=(SU.tpls||[]).map(t=>'<span class="chip">'+esc(t.n)+' · '+t.c+' ခန်း <b data-tpd="'+esc(t.id)+'" style="margin-left:6px">✕</b></span>').join('');
  {const sel=$('su_tpl'),cur=sel.value;[].slice.call(sel.querySelectorAll('[data-u]')).forEach(o=>o.remove());(SU.tpls||[]).forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.n+' ('+t.c+' ခန်း)';o.dataset.u='1';sel.appendChild(o)});sel.value=cur;if(!sel.value)sel.selectedIndex=0}
+ {const nv=$('su_nv');if(nv.options.length!==(SU.voices||[]).length)nv.innerHTML=(SU.voices||[]).map(o=>'<option value="'+esc(o[0])+'">🎙 '+esc(o[1])+'</option>').join('');nv.value=SU.nv||'';$('su_logo').checked=!!SU.logo;$('su_cp').hidden=!SU.out;const cx=$('su_cp').querySelector('[data-cpy=x],[data-cpy="16:9"],[data-cpy="9:16"]');if(cx){const o=SU.ar==='16:9'?'9:16':'16:9';cx.dataset.cpy=o;cx.textContent='📐 '+o+' မိတ္တူ'}}
  document.querySelectorAll('[data-cp]').forEach(e=>e.classList.toggle('on',e.dataset.cp===SU.cap));document.querySelectorAll('[data-fx]').forEach(e=>e.classList.toggle('on',e.dataset.fx===(SU.fx||'')));
  const ok=SU.scenes.filter(x=>x.st==='ok').length,gen=SU.scenes.filter(x=>x.st==='gen').length,wait=gen+SU.scenes.filter(x=>x.ist==='gen').length+CAST.filter(m=>m.st==='gen').length;
  $('su_sum').textContent='ရပြီး '+ok+' / '+SU.scenes.length+' ခန်း · '+Math.round(SU.secs)+' စက္ကန့်'+(gen?' · ⏳ '+gen+' ခန်း ထုတ်နေ':'')+(SU.pc?'':' · ⚠️ ဆိုင်ကွန်ပျူတာ မဆက်သွယ်တာ ကြာပြီ (Gemini/Flow စောင့်ရနိုင်)');
@@ -234,9 +241,9 @@ function cvInit(){const box=$('su_cv'),pt=e=>{const r=box.getBoundingClientRect(
   if(d.m==='node'){if(d.mv){try{localStorage.setItem('sucv_'+SU.id,JSON.stringify(CV.pos))}catch(x){}return}const n=CV.N[d.id];if(n&&n.k){CV.sel=CV.sel===n.k?'':n.k;suDraw()}else if(n&&n.t==='j')$('su_join').scrollIntoView({behavior:'smooth',block:'center'});return}
   if(d.m==='pan'&&!d.mv&&CV.sel){CV.sel='';suDraw()}};
  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',()=>{cvD=null})}
-function suList(){return [].map.call(document.querySelectorAll('#su_flow .sc'),e=>{const x=SU.scenes.filter(y=>y.k===e.dataset.k)[0]||{};return {k:e.dataset.k,my:e.querySelector('[data-my]').value,cap:e.querySelector('[data-cap]').value,sec:x.sec||8,ph:x.ph||0,who:x.who||''}})}
+function suList(){return [].map.call(document.querySelectorAll('#su_flow .sc'),e=>{const x=SU.scenes.filter(y=>y.k===e.dataset.k)[0]||{};return {k:e.dataset.k,my:e.querySelector('[data-my]').value,cap:e.querySelector('[data-cap]').value,sec:x.sec||8,ph:x.ph||0,who:x.who||'',vo:e.querySelector('[data-vo]').value}})}
 function suCall(op,args,msg,quiet){if(!quiet)toast('လုပ်နေပါတယ်…',60000);return call(op,args).then(r=>{if(!r.ok)throw new Error(r.err||'မရပါ');SU=r.st;suDraw();if(!quiet)toast(msg||'ရပါပြီ');return r}).catch(e=>{if(!quiet)toast('⚠️ '+(e.message||e),6000);else suDraw()})}
-function suDirty(){const n=t=>String(t||'').replace(/\s+/g,' ').trim();return SU&&suList().some((y,i)=>!SU.scenes[i]||SU.scenes[i].my!==n(y.my)||(SU.scenes[i].cap||'')!==n(y.cap))}
+function suDirty(){const n=t=>String(t||'').replace(/\s+/g,' ').trim();return SU&&suList().some((y,i)=>!SU.scenes[i]||SU.scenes[i].my!==n(y.my)||(SU.scenes[i].cap||'')!==n(y.cap)||(SU.scenes[i].vo||'')!==n(y.vo))}
 async function suSync(){if(suDirty())await suCall('stEdit',{scenes:suList()},'စာ သိမ်းပြီး')}
 function ask(t){return new Promise(ok=>{if(tg&&tg.showConfirm){try{tg.showConfirm(t,ok);return}catch(e){}}ok(confirm(t))})}
 function big(f,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.92))};im.onerror=()=>no(new Error('ပုံ မဖွင့်နိုင်ပါ'));im.src=u})}
@@ -245,12 +252,14 @@ $('su_blank').onclick=async()=>{if(SU&&SU.scenes.some(x=>x.u)&&!(await ask('လ�
 $('su_pf').onchange=async e=>{const fs=[].slice.call(e.target.files,0,6);for(let k=0;k<fs.length;k++){toast('⏳ ပုံ '+(k+1)+' / '+fs.length+' တင်နေ…',60000);try{const r=await call('stPhoto',{data:await big(fs[k],1600)});if(!r.ok)throw new Error(r.err);SU=r.st;suDraw()}catch(x){toast('⚠️ '+(x.message||x),6000);break}}e.target.value='';toast('ပုံ ထည့်ပြီး')};
 $('su_ph').onclick=e=>{const i=e.target.dataset.pd;if(i!=null)suCall('stPhotoDel',{i:+i},'ဖျက်ပြီး')};
 $('su_add').onclick=()=>{if(!SU)return;if(SU.scenes.length>=8){toast('အခန်း ၈ ခုအထိပဲ ရပါတယ်');return}const L=suList();L.push({k:'new',my:'အခန်းအသစ် — ဘာမြင်ရမလဲ ရေးပါ',sec:8,ph:0});suCall('stEdit',{scenes:L},'အခန်း ထည့်ပြီး')};
-$('su_flow').addEventListener('change',e=>{if(e.target.dataset.my||e.target.dataset.cap)suSync()});
+$('su_flow').addEventListener('change',e=>{if(e.target.dataset.my||e.target.dataset.cap||e.target.dataset.vo)suSync()});
 $('su_flow').onclick=async e=>{const t=e.target,card=t.closest('.sc');if(!card||!SU)return;const k=card.dataset.k,L=suList(),i=L.findIndex(y=>y.k===k);
  if(t.dataset.mv){const j=i+(+t.dataset.mv);if(j<0||j>=L.length)return;const y=L[i];L[i]=L[j];L[j]=y;return suCall('stEdit',{scenes:L},'အစီအစဉ် ပြောင်းပြီး')}
  if(t.dataset.rm){if(L.length<2){toast('အခန်း ၁ ခုတော့ ကျန်ရပါမယ်');return}if(SU.scenes[i].u&&!(await ask('ဒီအခန်းနဲ့ clip ကို ဖျက်မလား?')))return;L.splice(i,1);return suCall('stEdit',{scenes:L},'ဖျက်ပြီး')}
  if(t.dataset.ph!=null){L[i].ph=+t.dataset.ph;return suCall('stEdit',{scenes:L},'ပုံ ရွေးပြီး')}
  if(t.dataset.stop)return suCall('stStop',{k:k},'ရပ်လိုက်ပါပြီ');
+ if(t.dataset.dup){await suSync();return suCall('stDup',{k:k},'⧉ အခန်း ပွားပြီး')}
+ if(t.dataset.cut){const z=t.dataset.cut==='0';toast('⏳ ဖြတ်နေပါတယ်…',120000);return suCall('stCut',z?{k:k,a:0,b:0,sp:1}:{k:k,a:+card.querySelector('[data-ca]').value||0,b:+card.querySelector('[data-cb]').value||0,sp:+card.querySelector('[data-cs]').value||1},z?'မူရင်း ပြန်ထားပြီး':'✂️ ဖြတ်ပြီး')}
  if(t.dataset.who!=null){L[i].who=t.dataset.who;return suCall('stEdit',{scenes:L},t.dataset.who?'👤 မော်ဒယ် ရွေးပြီး — 🎨 AI အစပုံ ထုတ်ပါ':'ရပါပြီ')}
  if(t.dataset.imd)return suCall('stImgDel',{k:k},'အစပုံ ဖယ်ပြီး');
  if(t.dataset.imu){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{const v=f.files[0];if(!v)return;toast('⏳ ပုံ တင်နေပါတယ်…',60000);suCall('stImgUp',{k:k,data:await big(v,1600)},'အစပုံ ရပြီ')};f.click();return}
@@ -267,6 +276,10 @@ $('su_ckb').onclick=async e=>{const t=e.target;if(!SU)return;const nm=$('su_cn')
  if(t.dataset.cn){const g=t.dataset.cn;if(g==='nb'&&!(await ask('🖼 API နဲ့ မော်ဒယ်ပုံ ဖန်တီးမလား? ~$'+(SU.imgUsd||0.04).toFixed(2)+' ကုန်ပါမယ်။')))return;if(g==='nb')toast('⏳ မော်ဒယ်ပုံ ဖန်တီးနေပါတယ် (၁ မိနစ်ခန့်)…',180000);suCall('stCastNew',{name:nm,desc:ds,eng:g},g==='nb'?'👤 မော်ဒယ် ရပါပြီ':'ကွန်ပျူတာ တန်းစီထဲ ထည့်ပြီး').then(done)}};
 $('su_cast').onclick=async e=>{const id=e.target.dataset.cdl;if(id&&(await ask('ဒီမော်ဒယ်ကို ဖျက်မလား?')))suCall('stCastDel',{id:id},'ဖျက်ပြီး')};
 $('su_tsv').onclick=async()=>{if(!SU)return;await suSync();suCall('stTplSave',{name:$('su_tn').value},'📌 Template သိမ်းပြီး').then(()=>{$('su_tn').value=''})};
+$('su_nv').onchange=()=>{if(SU)suCall('stSet',{nv:$('su_nv').value},'🎙 အသံ ရွေးပြီး')};$('su_logo').onchange=()=>{if(SU)suCall('stSet',{logo:$('su_logo').checked?1:0},'ရပါပြီ')};
+$('su_vo').onclick=async()=>{if(!SU)return;await suSync();if(SU.scenes.some(x=>x.vo)&&!(await ask('ရေးထားပြီးသား အသံစာတွေအစား AI က အသစ် ရေးမလား?')))return;suCall('stVo',{},'🎙 အသံစာ ရပါပြီ — ပြင်ချင်ရင် ပြင်ပါ')};
+$('su_cp').onclick=e=>{const a=e.target.dataset.cpy;if(!a||!SU)return;toast('⏳ မိတ္တူ လုပ်နေပါတယ် (၁ မိနစ်ခန့်)…',180000);suCall('stCopy',{ar:a},'📐 Telegram ထဲ ပို့ပြီးပါပြီ')};
+$('su_quick').onclick=async()=>{if(!SU)return;await suSync();if(!SU.photos.length&&!SU.scenes.some(x=>x.im||x.st==='ok')){toast('⚠️ ပစ္စည်းပုံ အရင်ထည့်ပါ',5000);return}toast('⏳ ဗီဒီယို လုပ်နေပါတယ် (၂ မိနစ်ခန့်)…',300000);suCall('stQuick',{},'✅ ပြီးပါပြီ — Telegram ထဲလည်း ပို့ပြီးပါပြီ')};
 $('su_end').onclick=async()=>{if(!SU)return;await suSync();toast('⏳ အဆုံးကတ် လုပ်နေပါတယ်…',120000);suCall('stEnd',{text:$('su_et').value},'🏁 အဆုံးကတ် ထည့်ပြီး')};
 $('su_caps').onclick=async()=>{if(!SU)return;await suSync();if(SU.scenes.some(x=>x.cap)&&!(await ask('ရေးထားပြီးသား စာတန်းတွေအစား AI က အသစ် ရေးမလား?')))return;suCall('stCaps',{},'စာတန်း ရပါပြီ — ပြင်ချင်ရင် ပြင်ပါ')};
 $('stu').addEventListener('click',e=>{const t=e.target;if(!SU)return;if(t.dataset.cp)suCall('stSet',{cap:t.dataset.cp},'ရပါပြီ');else if(t.dataset.fx!=null)suCall('stSet',{fx:t.dataset.fx},'ရပါပြီ');else if(t.dataset.tpd)ask('ဒီ Template ကို ဖျက်မလား?').then(y=>{if(y)suCall('stTplDel',{id:t.dataset.tpd},'ဖျက်ပြီး')});else if(t.dataset.tn!=null&&t.classList.contains('chip'))suCall('stSet',{music:t.dataset.tn},t.dataset.tn?'🎵 သီချင်း ရွေးပြီး':'သီချင်း မထည့်ပါ');else if(t.dataset.td)suCall('stMusicDel',{id:t.dataset.td},'ဖျက်ပြီး')});
