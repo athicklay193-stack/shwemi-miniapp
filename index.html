@@ -104,7 +104,7 @@ details.asd{border-top:1px solid var(--line);padding:8px 0}details.asd:first-of-
  </div>
 </section>
 <section id="ais" hidden>
- <div class="c"><div class="t">🎬 AI Studio ၉ မျိုး</div><div class="m">ခလုတ်နှိပ်ရင် bot က Telegram chat ထဲမှာ ဆက်မေးပြီး ရလဒ်ကိုလည်း Telegram ထဲ ပို့ပါမယ်။ ✨ = ဆိုင်ကွန်ပျူတာ (အခမဲ့)၊ $ ပါတဲ့ ခလုတ် = ငွေကုန် (နှိပ်ရင် အရင်မေးပါမယ်)။</div></div>
+ <div class="c"><div class="t">🎬 AI Studio</div><div class="m">ခလုတ်နှိပ်ရင် bot က Telegram chat ထဲမှာ ဆက်မေးပြီး ရလဒ်ကိုလည်း Telegram ထဲ ပို့ပါမယ်။ ✨ = ဆိုင်ကွန်ပျူတာ (အခမဲ့)၊ $ ပါတဲ့ ခလုတ် = ငွေကုန် (နှိပ်ရင် အရင်မေးပါမယ်)။</div></div>
  <div id="as_body"><div class="c m">⏳ ဖွင့်နေပါတယ်…</div></div>
 </section>
 <section id="pai" hidden>
@@ -410,7 +410,7 @@ function asDraw(){const S=AS;if(!S)return;let h='';const K=(rows)=>kbHtml(rows.f
  h+='<div class="c"><div class="t">⚡ နောက်ဆုံး /pai ပုံနဲ့ စမယ်</div>'+(S.pai?(S.pai.u?'<img class="asph" src="'+esc(S.pai.u)+'" alt="">':'')+'<div class="m">'+esc(ago(S.pai.at))+(S.pai.note?' · 📝 '+esc(S.pai.note):'')+'</div>'+
   K([[{t:'🏛 Scene — ဆိုင် scene / ပွဲတော် / ကိုယ့်နေရာ',cb:'g|p5|sc|'+S.pai.id},{t:'👗 Fashion — မော်ဒယ် ၆ ပုံ',cb:'g|p5|fa|'+S.pai.id}],[{t:'👤 ဖောက်သည် ဝတ်ကြည့်ပုံ',cb:'g|p5|tr|'+S.pai.id},{t:'👩 UGC ဗီဒီယို',cb:'g|p2|ugc|'+S.pai.id},{t:'🎯 ကြော်ငြာပုံ ၃ မျိုး (အခမဲ့)',cb:'g|p2|ad|'+S.pai.id}]])+'<div class="asclr"></div>'
   :'<div class="m">နောက် ၃ ရက်အတွင်း ပစ္စည်းပုံ မပို့ရသေးပါ — 🖼 ပုံ AI မှာ ပုံပို့ပြီးမှ ဒီကို ပြန်လာပါ။</div><button class="b" data-go="pai">🖼 ပုံ AI ဖွင့်မယ်</button>')+'</div>';
- h+='<div class="c"><div class="t">Studio ၉ မျိုး</div>'+S.studios.map(x=>'<details class="asd"'+(x.k==='sc'||x.k==='fa'?' open':'')+'><summary>'+esc(x.n)+'</summary><div class="m">'+esc(x.now)+'</div>'+(x.next?'<div class="m">🔜 '+esc(x.next)+'</div>':'')+K(x.kb)+'</details>').join('')+'</div>';
+ h+='<div class="c"><div class="t">Studio '+MMN(S.studios.length)+' မျိုး</div>'+S.studios.map(x=>'<details class="asd"'+(x.k==='sc'||x.k==='fa'?' open':'')+'><summary>'+esc(x.n)+'</summary><div class="m">'+esc(x.now)+'</div>'+(x.next?'<div class="m">🔜 '+esc(x.next)+'</div>':'')+K(x.kb)+'</details>').join('')+'</div>';
  h+='<div class="c"><div class="t">🏷 Brand kit</div><div class="m">ဇာတ်ညွှန်း၊ ကြော်ငြာစာ ရေးတိုင်း ဖတ်ပါတယ်။ ✏️ နှိပ်ရင် Telegram မှာ မေးပါမယ် — စာအသစ်ကို Reply နဲ့ ပို့ပါ'+(S.own?'':' (ဆိုင်ရှင်ပဲ ပြင်လို့ရ)')+'။</div>'+
   S.bk.map(b=>'<div class="asrow"><span>'+esc(b.n)+'</span><b>'+esc(b.v||'—')+'</b>'+(S.own?'<button data-cb="g|s7|be|'+esc(b.k)+'">✏️</button>':'')+'</div>').join('')+'</div>';
  h+='<div class="c"><div class="t">👥 မော်ဒယ် / ဇာတ်ကောင် '+MMN(S.cast.length)+'/'+MMN(S.max)+'</div><div class="m">👗 Fashion၊ 👩 UGC၊ 🧑‍💼 Avatar၊ 📺 Drama မှာ မျက်နှာတူ ပြန်သုံးပါတယ် (တကယ့်လူ မဟုတ်)။</div><div class="asg">'+
