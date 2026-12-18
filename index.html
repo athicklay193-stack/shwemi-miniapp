@@ -38,9 +38,14 @@ label{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px}.row>*{flex:1}
 .sc input[data-vo]{margin:0 0 6px;font-size:14px}.cut{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;margin:4px 0}.cut input{width:62px;margin:0;padding:5px}.cut select{width:auto;margin:0;padding:5px}.cut button{border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px}
 .sc.gen{border-color:#d98b3a}.sc.okc{border-color:#4d8a57}.sc.bad{border-color:#b5533c}
 @media(min-width:900px){main{max-width:1320px;margin:0 auto}.flow .sc::after{content:"→";position:absolute;right:-9px;top:44%;color:var(--gold);font-weight:700}.flow .sc:last-child::after{content:""}}
+/* v118 🎬 AI Studio */
+.asg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.asi{width:92px;font-size:12px;color:var(--mute);text-align:center;line-height:1.3}.asi img,.asi .ph0{width:92px;height:92px;border-radius:10px;object-fit:cover;display:block;background:var(--line);margin-bottom:4px}.asi .ph0{display:flex;align-items:center;justify-content:center;font-size:26px}.asi.on img{outline:2px solid var(--gold)}
+.asrow{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-size:14px}.asrow span{flex:0 0 36%;color:var(--mute)}.asrow b{flex:1;font-weight:400;word-break:break-word}.asrow button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 9px;font:inherit}
+details.asd{border-top:1px solid var(--line);padding:8px 0}details.asd:first-of-type{border-top:0}details.asd summary{font-weight:700;cursor:pointer;padding:2px 0}details.asd .m{margin-top:4px}
+.asph{width:112px;height:112px;border-radius:12px;object-fit:cover;float:right;margin:0 0 6px 10px}.asclr{clear:both}
 </style></head><body>
 <header>ရွှေမိရွှေဆိုင် · Mini App</header><div id="gold_bar" class="m"></div>
-<nav><button data-p="home" class="on">🏠 ယနေ့</button><button data-p="stu">🎞 Studio</button><button data-p="pai">🖼 ပုံ AI</button><button data-p="vai">🎬 ဗီဒီယို AI</button><button data-p="prod">📦 ပစ္စည်း</button><button data-p="img">🚀 Post</button><button data-p="pc">🖥 ကွန်ပျူတာ</button><button data-p="bank">📚 ဇာတ်ညွှန်း</button><button data-p="sty">🎨 ပုံစတိုင်</button><button data-p="voice">🎙 အသံ</button><button data-p="say">🔧 အသံထွက်</button><button data-p="help">ℹ️ လမ်းညွှန်</button></nav>
+<nav><button data-p="home" class="on">🏠 ယနေ့</button><button data-p="stu">🎞 Studio</button><button data-p="ais">🎬 AI Studio</button><button data-p="pai">🖼 ပုံ AI</button><button data-p="vai">🎬 ဗီဒီယို AI</button><button data-p="prod">📦 ပစ္စည်း</button><button data-p="img">🚀 Post</button><button data-p="pc">🖥 ကွန်ပျူတာ</button><button data-p="bank">📚 ဇာတ်ညွှန်း</button><button data-p="sty">🎨 ပုံစတိုင်</button><button data-p="voice">🎙 အသံ</button><button data-p="say">🔧 အသံထွက်</button><button data-p="help">ℹ️ လမ်းညွှန်</button></nav>
 <main>
 <section id="home">
  <div class="c"><div class="t">💰 ဒီနေ့ ရွှေဈေး</div><div id="h_gold" class="m">…</div><button class="b g" data-go="img">ရွှေဈေး ထည့်ရန် →</button></div>
@@ -97,6 +102,10 @@ label{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px}.row>*{flex:1}
    <label><input type="checkbox" id="su_snd" style="width:auto;margin-right:6px">clip တွေရဲ့ မူရင်းအသံလည်း ထားမယ် (သီချင်းကို တိုးပေးပါမယ်)</label><br>
    <button class="b" id="su_join">🎞 အားလုံး ဆက်မယ်</button><div id="su_out"></div><div id="su_cp" class="kb" hidden><button data-cpy="1:1">📐 1:1 မိတ္တူ (Facebook)</button><button data-cpy="x">📐 အလျား/ဒေါင် မိတ္တူ</button></div></div>
  </div>
+</section>
+<section id="ais" hidden>
+ <div class="c"><div class="t">🎬 AI Studio ၉ မျိုး</div><div class="m">ခလုတ်နှိပ်ရင် bot က Telegram chat ထဲမှာ ဆက်မေးပြီး ရလဒ်ကိုလည်း Telegram ထဲ ပို့ပါမယ်။ ✨ = ဆိုင်ကွန်ပျူတာ (အခမဲ့)၊ $ ပါတဲ့ ခလုတ် = ငွေကုန် (နှိပ်ရင် အရင်မေးပါမယ်)။</div></div>
+ <div id="as_body"><div class="c m">⏳ ဖွင့်နေပါတယ်…</div></div>
 </section>
 <section id="pai" hidden>
  <div class="c"><div class="t">🖼 ပုံ AI — ပစ္စည်းပုံ ပြင်ရန်</div><div class="m">ဒီဇိုင်း၊ ကျောက်၊ ရွှေအရောင် မပြောင်းဘဲ နောက်ခံ၊ အလင်း ပြင်ပါမယ်။ ပုံကို ဒီကနေ ရွေး (သို့) Telegram မှာ Caption /pai နဲ့ ပို့ပါ။</div>
@@ -297,7 +306,7 @@ $('su_caps').onclick=async()=>{if(!SU)return;await suSync();if(SU.scenes.some(x=
 $('stu').addEventListener('click',e=>{const t=e.target;if(!SU)return;if(t.dataset.cp)suCall('stSet',{cap:t.dataset.cp},'ရပါပြီ');else if(t.dataset.fx!=null)suCall('stSet',{fx:t.dataset.fx},'ရပါပြီ');else if(t.dataset.tpd)ask('ဒီ Template ကို ဖျက်မလား?').then(y=>{if(y)suCall('stTplDel',{id:t.dataset.tpd},'ဖျက်ပြီး')});else if(t.dataset.tn!=null&&t.classList.contains('chip'))suCall('stSet',{music:t.dataset.tn},t.dataset.tn?'🎵 သီချင်း ရွေးပြီး':'သီချင်း မထည့်ပါ');else if(t.dataset.td)suCall('stMusicDel',{id:t.dataset.td},'ဖျက်ပြီး')});
 $('su_mf').onchange=e=>{const f=e.target.files[0];if(!f||!SU)return;if(f.size>10*1024*1024){toast('⚠️ ၁၀MB အောက် အသံဖိုင်ပဲ ရပါတယ်',5000);e.target.value='';return}const fr=new FileReader();toast('⏳ သီချင်း တင်နေပါတယ်…',120000);fr.onload=()=>suCall('stMusicUp',{data:fr.result,name:f.name},'🎵 သီချင်း ထည့်ပြီး ရွေးထားပါတယ်').then(()=>{e.target.value=''});fr.readAsDataURL(f)};
 $('su_join').onclick=async()=>{if(!SU)return;await suSync();const ok=SU.scenes.filter(x=>x.st==='ok').length;if(ok<2){toast('⚠️ ပြီးပြီးသား အခန်း ၂ ခု အနည်းဆုံး လိုပါတယ်',5000);return}if(ok<SU.scenes.length&&!(await ask('အခန်း '+SU.scenes.length+' ခုမှာ '+ok+' ခုပဲ ရသေးတယ်။ ရပြီးသားတွေကိုပဲ ဆက်မလား?')))return;toast('⏳ ဆက်နေပါတယ် (၁–၂ မိနစ်)…',180000);suCall('stJoin',{sound:$('su_snd').checked},'✅ ဆက်ပြီး — Telegram ထဲလည်း ပို့ပြီးပါပြီ')};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.p);if(b.dataset.p==='stu')suCall('stGet',{},'',1)};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.p);if(b.dataset.p==='stu')suCall('stGet',{},'',1);if(b.dataset.p==='ais')asLoad()};
 document.body.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.pin)act('pin',{id:t.dataset.pin});else if(t.dataset.v)act('voice',{id:t.dataset.v});else if(t.dataset.sp)act('speed',{v:+t.dataset.sp});else if(t.dataset.del)act('fixDel',{k:t.dataset.del})});
 $('b_idea').onclick=()=>{toast('⏳ ရေးနေပါတယ် (၁ မိနစ်ခန့်)…',120000);act('ideas',{},'ပို့ပြီးပါပြီ')};$('b_ser').onclick=()=>{toast('⏳ AI က ၅ ပိုင်း ရေးနေပါတယ် (၃၀ စက္ကန့်ခန့်)…',90000);act('series',{g:$('b_sg').value},'ထည့်ပြီးပါပြီ')};$('b_more').onclick=()=>act('more',{},'ထည့်ပြီးပါပြီ');$('b_sheet').onclick=()=>{if(ST&&ST.sheet){tg&&tg.openLink?tg.openLink(ST.sheet):window.open(ST.sheet)}else toast('Sheet မရှိသေးပါ')};
@@ -348,7 +357,7 @@ if(Q.get('p')==='stu'){const c=String(Q.get('tt')||'').toUpperCase();if(TTD[c]){
 let AI=null;const MMK=n=>Number(n).toLocaleString('en-US');
 const ago=t=>{const m=Math.round((Date.now()-(+t||0))/60000);return m<1?'ခုနက':m<60?MMN(m)+' မိနစ်က':m<1440?MMN(Math.round(m/60))+' နာရီက':MMN(Math.round(m/1440))+' ရက်က'};
 const JST={wait:'⏳ စောင့်',taken:'🖥 ယူပြီး',ready:'👉 Generate/Send/Post စောင့်',gen:'🎬 ထုတ်နေ'};
-function goTab(p){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));document.querySelectorAll('main section').forEach(x=>x.hidden=x.id!==p);window.scrollTo(0,0)}
+function goTab(p){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));document.querySelectorAll('main section').forEach(x=>x.hidden=x.id!==p);window.scrollTo(0,0);if(p==='ais')asLoad()}
 function kbHtml(rows){return '<div class="kb">'+rows.map(r=>r.map(b=>'<button class="'+(/\$/.test(b.t)?'paid':'')+(/^❌/.test(b.t)?' x':'')+'" data-cb="'+esc(b.cb)+'">'+esc(b.t)+'</button>').join('')).join('')+'</div>'}
 function drawAi(){
  if(!AI){['home','pai','vai','pc'].forEach(id=>{const e=$(id);if(e&&!e.dataset.old){e.dataset.old=1;e.insertAdjacentHTML('afterbegin','<div class="c warn">Google script ကို version 59 အထိ update လုပ်ရန် လိုပါသေးတယ်။</div>')}});return}
@@ -378,7 +387,7 @@ async function press(btn){const cb=btn.dataset.cb,t=btn.textContent;if(busyCb[cb
  if(/^g\|tt\|/.test(cb)&&!(await askOk('TikTok ကို တင်ဖို့ ဆိုင်ကွန်ပျူတာ တန်းစီထဲ ထည့်မလား? (TikTok Studio မှာ Post ကို လူကိုယ်တိုင် နှိပ်ရ)')))return;
  busyCb[cb]=1;btn.classList.add('used');toast('📨 ပို့နေပါတယ်… ရလဒ်က Telegram chat ထဲ ရောက်လာပါမယ်',8000);
  const req=call('cb',{cb:cb}).then(r=>{if(r&&r.ai){AI=r.ai;drawAi()}if(r&&!r.ok)toast('⚠️ '+(r.err||'မရပါ'),6000)}).catch(()=>{});
- await Promise.race([req,new Promise(ok=>setTimeout(ok,6000))]);setTimeout(()=>{busyCb[cb]=0;refreshAi()},2500)}
+ await Promise.race([req,new Promise(ok=>setTimeout(ok,6000))]);setTimeout(()=>{busyCb[cb]=0;refreshAi();if(!$('ais').hidden)asLoad(1)},2500)}
 function refreshAi(){return call('state').then(r=>{if(r&&r.ok){ST=r.state;AI=r.ai||null;draw();drawAi()}}).catch(()=>{})}
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-cb],[data-go],[data-gfdel]');if(!b)return;
  if(b.dataset.cb)press(b);else if(b.dataset.go)goTab(b.dataset.go);else if(b.dataset.gfdel)askOk('ဒီအလုပ်ကို ဖျက်မလား?').then(y=>{if(y)act('gfDel',{id:b.dataset.gfdel})})});
@@ -391,4 +400,31 @@ $('pa_go').onclick=async()=>{const f=$('pa_file').files[0];if(!f){toast('ပု�
 $('va_go').onclick=()=>{const f=$('va_file').files[0];if(!f){toast('ဗီဒီယို အရင်ရွေးပါ');return}if(f.size>20*1048576){toast('⚠️ ၂၀MB ထက်ကြီးနေပါတယ်',5000);return}
  const v=document.createElement('video');v.preload='metadata';const u=URL.createObjectURL(f);v.onloadedmetadata=()=>{const dur=v.duration||0,w=v.videoWidth,h=v.videoHeight;URL.revokeObjectURL(u);if(dur>30.5){toast('⚠️ '+MMN(Math.round(dur))+' စက္ကန့် — ၃၀ စက္ကန့်အထိပဲ',5000);return}
   const fr=new FileReader();$('va_prog').textContent='⏳ ပို့နေပါတယ် (တစ်မိနစ်လောက်)…';fr.onload=()=>act('vaiUp',{data:fr.result,note:$('va_note').value,dur:dur,w:w,h:h}).then(r=>{$('va_prog').textContent='';if(r&&r.ok){$('va_file').value='';$('va_note').value=''}});fr.readAsDataURL(f)};v.onerror=()=>{toast('⚠️ ဗီဒီယို ဖွင့်မရပါ');URL.revokeObjectURL(u)};v.src=u};
+// ---- v118: 🎬 AI Studio — the shared parts and the nine studios (the script's op 'studio'); every button is the bot's own button, pressed like the ones under 🖼 ပုံ AI
+let AS=null,asBusy=0;
+function asLoad(quiet){if(asBusy)return;asBusy=1;if(!quiet&&!AS)$('as_body').innerHTML='<div class="c m">⏳ ဖွင့်နေပါတယ်…</div>';
+ return call('studio').then(r=>{if(!r||!r.ok)throw new Error((r&&r.err)||'မရပါ');if(r.ai){AI=r.ai;drawAi()}if(!r.studio)throw new Error('Google script ကို v118 အထိ update လုပ်ရန် လိုပါသေးတယ်');AS=r.studio;asDraw()})
+  .catch(e=>{if(!quiet||!AS)$('as_body').innerHTML='<div class="c warn">⚠️ '+esc(e.message||e)+'</div>'}).finally(()=>{asBusy=0})}
+function asPic(u,lb,on,ph){return '<div class="asi'+(on?' on':'')+'">'+(u?'<img loading="lazy" src="'+esc(u)+'" alt="">':'<div class="ph0">'+(ph||'⏳')+'</div>')+'<div>'+lb+'</div></div>'}
+function asDraw(){const S=AS;if(!S)return;let h='';const K=(rows)=>kbHtml(rows.filter(r=>r.length));
+ h+='<div class="c"><div class="t">⚡ နောက်ဆုံး /pai ပုံနဲ့ စမယ်</div>'+(S.pai?(S.pai.u?'<img class="asph" src="'+esc(S.pai.u)+'" alt="">':'')+'<div class="m">'+esc(ago(S.pai.at))+(S.pai.note?' · 📝 '+esc(S.pai.note):'')+'</div>'+
+  K([[{t:'🏛 Scene — ဆိုင် scene / ပွဲတော် / ကိုယ့်နေရာ',cb:'g|p5|sc|'+S.pai.id},{t:'👗 Fashion — မော်ဒယ် ၆ ပုံ',cb:'g|p5|fa|'+S.pai.id}],[{t:'👤 ဖောက်သည် ဝတ်ကြည့်ပုံ',cb:'g|p5|tr|'+S.pai.id},{t:'👩 UGC ဗီဒီယို',cb:'g|p2|ugc|'+S.pai.id},{t:'🎯 ကြော်ငြာပုံ ၃ မျိုး (အခမဲ့)',cb:'g|p2|ad|'+S.pai.id}]])+'<div class="asclr"></div>'
+  :'<div class="m">နောက် ၃ ရက်အတွင်း ပစ္စည်းပုံ မပို့ရသေးပါ — 🖼 ပုံ AI မှာ ပုံပို့ပြီးမှ ဒီကို ပြန်လာပါ။</div><button class="b" data-go="pai">🖼 ပုံ AI ဖွင့်မယ်</button>')+'</div>';
+ h+='<div class="c"><div class="t">Studio ၉ မျိုး</div>'+S.studios.map(x=>'<details class="asd"'+(x.k==='sc'||x.k==='fa'?' open':'')+'><summary>'+esc(x.n)+'</summary><div class="m">'+esc(x.now)+'</div>'+(x.next?'<div class="m">🔜 '+esc(x.next)+'</div>':'')+K(x.kb)+'</details>').join('')+'</div>';
+ h+='<div class="c"><div class="t">🏷 Brand kit</div><div class="m">ဇာတ်ညွှန်း၊ ကြော်ငြာစာ ရေးတိုင်း ဖတ်ပါတယ်။ ✏️ နှိပ်ရင် Telegram မှာ မေးပါမယ် — စာအသစ်ကို Reply နဲ့ ပို့ပါ'+(S.own?'':' (ဆိုင်ရှင်ပဲ ပြင်လို့ရ)')+'။</div>'+
+  S.bk.map(b=>'<div class="asrow"><span>'+esc(b.n)+'</span><b>'+esc(b.v||'—')+'</b>'+(S.own?'<button data-cb="g|s7|be|'+esc(b.k)+'">✏️</button>':'')+'</div>').join('')+'</div>';
+ h+='<div class="c"><div class="t">👥 မော်ဒယ် / ဇာတ်ကောင် '+MMN(S.cast.length)+'/'+MMN(S.max)+'</div><div class="m">👗 Fashion၊ 👩 UGC၊ 🧑‍💼 Avatar၊ 📺 Drama မှာ မျက်နှာတူ ပြန်သုံးပါတယ် (တကယ့်လူ မဟုတ်)။</div><div class="asg">'+
+  (S.cast.length?S.cast.map(m=>asPic(m.u,(m.sex==='m'?'👨 ':'👩 ')+esc(m.n||'')+' · ~'+MMN(m.age),0,m.st==='gen'?'⏳':'⚠️')).join(''):'<div class="m">မရှိသေးပါ</div>')+'</div>'+
+  K([S.cast.length<S.max?[{t:'➕ 👩 မျက်နှာသစ် ✨',cb:'g|s7|cn|f'},{t:'➕ 👨 မျက်နှာသစ် ✨',cb:'g|s7|cn|m'}]:[],[{t:'👥 အသက်၊ အသံ ပြင်မယ်',cb:'g|s7|cast'}]])+'</div>';
+ h+='<div class="c"><div class="t">🎨 စတိုင်</div><div class="m">📺 Drama နဲ့ Studio ပုံတွေ ဆွဲတဲ့ပုံစံ</div>'+K([S.stys.map(x=>({t:(x.id===S.sty?'✅ ':'')+x.n,cb:'g|s7|sy|'+x.id}))])+
+  '<div class="t" style="margin-top:12px">🏷 AI label</div><div class="m">'+(S.ail?'✅ ဗီဒီယိုနဲ့ လူပါတဲ့ AI ပုံတိုင်းမှာ “AI ဖြင့် ပြုလုပ်ထားသည်” ပါပါတယ်':'⬜ ပိတ်ထား — Facebook / TikTok မှာ ကိုယ်တိုင် AI လို့ ရွေးပေးပါ')+'</div>'+(S.own?K([[{t:S.ail?'⬜ ပိတ်မယ်':'✅ ဖွင့်မယ်',cb:'g|s7|ai'}]]):'')+'</div>';
+ h+='<div class="c"><div class="t">🧑‍💼 Presenter · 💰 ရွှေဈေး ဗီဒီယို</div><div class="asg">'+(S.avs.length?S.avs.map(a=>asPic(a.u,(a.def?'⭐ ':'')+esc(a.who)+'<br>'+esc(a.sc),a.def,a.st==='gen'?'⏳':'⚠️')).join(''):'<div class="m">Presenter ပုံ မရှိသေးပါ</div>')+'</div>'+
+  '<div class="m" style="margin-top:6px">💰 နေ့တိုင်း ရွှေဈေး ဗီဒီယို: '+(S.gold?'✅ ဖွင့်ထား':'⬜ ပိတ်ထား')+'</div>'+
+  K([[{t:'🧑‍💼 Avatar Studio',cb:'g|p2|av'}].concat(S.own?[{t:S.gold?'⬜ ရွှေဈေး ဗီဒီယို ပိတ်':'✅ ရွှေဈေး ဗီဒီယို ဖွင့်',cb:'g|p2|avg'}]:[]),[{t:'▶️ ဒီနေ့ ရွှေဈေး ဗီဒီယို အခုလုပ် ~$'+(+S.talk||0).toFixed(2),cb:'g|p2|avgo'}]])+'</div>';
+ h+='<div class="c"><div class="t">🐦 ကာတွန်း ဇာတ်ကောင်</div>'+(S.mascot?'<div class="asg">'+asPic(S.mascot.u,esc(S.mascot.n)+'<br>'+esc(S.mascot.sty),1)+'</div>':'<div class="m">မဆွဲရသေးပါ</div>')+K([[{t:'🎨 Animation Studio',cb:'g|p4|ani'},{t:S.mascot?'🐦 ပြန်ဆွဲ':'🐦 ဆွဲမယ်',cb:'g|p4|mc'}]])+'</div>';
+ h+='<div class="c"><div class="t">🏛 ဆိုင်ရဲ့ scene</div>'+(S.fest.length?'<div class="m">🗓 ဒီလ ပွဲတော်: '+esc(S.fest.join(' · '))+'</div>':'')+
+  '<div class="asg">'+S.mine.map(m=>asPic(m.u,'🏠 '+esc(m.n))).join('')+S.locks.map(l=>asPic(l.u,'🔒 '+esc(l.n))).join('')+'</div>'+
+  (S.mine.length||S.locks.length?'':'<div class="m">🏠 ကိုယ့်နေရာ scene နဲ့ 🔒 ပုံစံ မသိမ်းရသေးပါ — 🏛 Scene ထဲမှာ 📷 / 🔒 နဲ့ သိမ်းပါ။</div>')+K([[{t:'🏛 Scene စမယ်',cb:'g|p5|last|sc'},{t:'👗 Fashion စမယ်',cb:'g|p5|last|fa'}]])+'</div>';
+ $('as_body').innerHTML=h}
+if(Q.get('p')==='ais')setTimeout(()=>goTab('ais'),60);
 </script></body></html>
