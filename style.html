@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ကြော်ငြာ စတိုင် — ရွှေမိ Style Finder</title>
+<style>
+:root{
+  --bg:#faf6ef; --ink:#2b2118; --muted:#7a6b5c; --line:#e6dccd; --card:#fff;
+  --gold:#c9932b; --gold-d:#9c6d12; --accent:#7b1e2b;
+  --mm:"Myanmar Text","Noto Sans Myanmar","Padauk","Pyidaungsu",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,var(--mm);padding-bottom:180px}
+header{padding:28px 20px 8px;max-width:1240px;margin:0 auto}
+h1{margin:0;font-size:26px;letter-spacing:-.3px}
+h1 span{color:var(--gold-d)}
+.sub{color:var(--muted);margin:4px 0 0}
+.controls{position:sticky;top:0;z-index:5;background:rgba(250,246,239,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.controls-in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);width:46px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{flex:1;min-width:180px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;background:#fff}
+.count{font-size:13px;color:var(--muted);margin-left:auto}
+main{max-width:1240px;margin:0 auto;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.sel{outline:3px solid var(--gold);outline-offset:-1px}
+.media{position:relative;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;height:230px}
+.media .fr{position:relative;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.r43{aspect-ratio:4/3}.r169{aspect-ratio:16/9;height:auto!important;width:100%}.r916{aspect-ratio:9/16}.r45{aspect-ratio:4/5}
+.media svg.fig{height:100%;width:auto;display:block}
+.f-sepia svg.fig{filter:sepia(.85) contrast(1.05) brightness(.98)}
+.f-faded svg.fig{filter:saturate(.55) sepia(.35) brightness(1.05)}
+.f-glow svg.fig{filter:saturate(1.35) brightness(1.07) drop-shadow(0 0 7px rgba(255,236,190,.95))}
+.f-cinema svg.fig{filter:contrast(1.08) saturate(1.1)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(60,35,10,.45))}
+.letter{position:absolute;left:0;right:0;height:11%;background:#000}
+.karaoke{position:absolute;left:8%;right:8%;bottom:7%;background:rgba(0,0,30,.55);color:#ffe66b;font:600 13px var(--mm);text-align:center;border-radius:4px;padding:2px 4px}
+.karaoke b{color:#fff}
+.phoneui{position:absolute;inset:0;pointer-events:none;color:#fff;font:600 11px system-ui}
+.phoneui .live{position:absolute;top:8px;left:8px;background:#e8264a;padding:1px 6px;border-radius:4px}
+.phoneui .eye{position:absolute;top:8px;left:44px;background:rgba(0,0,0,.4);padding:1px 6px;border-radius:4px}
+.phoneui .side{position:absolute;right:6px;bottom:40px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.phoneui .cap{position:absolute;left:6px;right:30px;bottom:10px;font:700 12px var(--mm);text-shadow:0 1px 3px #000}
+.mtag{position:absolute;top:8px;right:8px;background:rgba(43,33,24,.82);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;padding:1px 8px;border-radius:999px;background:#f3ebdd;color:#6a5236}
+.tag.t{background:#efe3e5;color:var(--accent)}
+.card h3{margin:2px 0 0;font-size:16px}
+.mmname{font:14px var(--mm);color:var(--gold-d)}
+.desc{font-size:13.5px;color:#4a3d31;margin:0}
+.keys{font-size:12.5px;color:var(--muted);margin:0}
+.prompt{font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f7f2ea;border:1px solid var(--line);border-radius:8px;padding:8px;color:#3d3126;margin-top:auto}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--ink);text-decoration:none}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.pri.on{background:var(--ink);border-color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.tray{position:fixed;left:0;right:0;bottom:0;background:#2b2118;color:#f6efe4;z-index:10;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.tray-in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;gap:14px;align-items:flex-start}
+.tray h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:#e7c27a}
+.tray .pieces{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tray .pc{background:#43352a;border-radius:999px;padding:2px 4px 2px 10px;font-size:12px;display:flex;gap:4px;align-items:center}
+.tray .pc button{background:none;border:0;color:#e7c27a;cursor:pointer;font-size:14px}
+.tray textarea{width:100%;height:64px;border-radius:8px;border:0;padding:8px;font:12.5px ui-monospace,Menlo,monospace;resize:vertical}
+.tray .grow{flex:1;min-width:0}
+.tray .side{display:flex;flex-direction:column;gap:6px;padding-top:20px}
+.tray .btn{background:#43352a;color:#fff;border-color:#5a4a3c}
+.tray .btn.pri{background:var(--gold);border-color:var(--gold)}
+.hint{font-size:12px;color:#bba98f}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;z-index:20}
+.toast.show{opacity:1}
+.note{max-width:1240px;margin:0 auto;padding:0 20px;color:var(--muted);font-size:12.5px}
+.bot{font-size:12.5px;color:var(--accent);margin:0}
+.back{display:inline-block;margin-bottom:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;color:var(--ink);text-decoration:none}
+.botstrip{max-width:1240px;margin:8px auto 0;padding:0 20px}
+.botstrip div{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:8px 12px;font-size:13px}
+.tray label{font-size:12px;color:#e7c27a;display:flex;gap:6px;align-items:center;margin-top:4px}
+@media(max-width:640px){.tray-in{flex-direction:column;gap:6px;padding:8px 14px}.tray .side{flex-direction:row;padding-top:0}.row .lbl{width:100%}.tray textarea{height:44px}.tray .hint{font-size:11px}body{padding-bottom:230px}.controls{position:static}.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.row .chip{flex:none}.row .lbl{width:auto;flex:none}.search{min-width:150px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./" onclick="if(history.length>1){history.back();return false}">↩️ Mini App</a>
+  <h1>ကြော်ငြာ စတိုင် <span>· Myanmar Ad Style Finder</span></h1>
+  <p class="sub">၁၉၅၀ ကနေ ဒီနေ့အထိ မြန်မာ ကြော်ငြာတွေရဲ့ ဝတ်စုံ၊ လှုပ်ရှားမှု၊ ကင်မရာ စတိုင်။ ရွေးပြီး AI ဗီဒီယို prompt တစ်ခုတည်း ပေါင်းပါ။</p>
+</header>
+<div class="botstrip"><div>🤖 <b>Bot ထဲမှာ သုံးရန်</b> — 🎞 Sequence ရဲ့ Plan မှာ: <b>🎨</b> ကင်မရာ စတိုင် ၅ မျိုး · <b>👗</b> ဝတ်စုံ · <b>🎬</b> လှုပ်ရှားမှု ၁၂ မျိုး · ဇာတ်ညွှန်း <b>🕰 D ခေတ်အဆက်ဆက်</b>။ 🎬 AI Studio ရဲ့ 🎨 စတိုင် မှာလည်း ရွေးလို့ရ။ ကတ်တိုင်းမှာ “🤖 Bot:” နဲ့ ခလုတ်နာမည် ပြထားပါတယ်။ ရွှေထည်ကတော့ ပစ္စည်းပုံအစစ်ကနေပဲ ယူပါတယ်။</div></div>
+
+<div class="controls"><div class="controls-in">
+  <div class="row" id="eraRow"><span class="lbl">ခေတ်</span></div>
+  <div class="row" id="typeRow"><span class="lbl">အမျိုး</span></div>
+  <div class="row"><span class="lbl">ရှာ</span>
+    <input class="search" id="q" placeholder="ရှာ: ရွှေ၊ ထဘီ၊ spin၊ tiara၊ ဖုန်း၊ ၁၉၈၀…">
+    <span class="count" id="count"></span>
+  </div>
+</div></div>
+
+<main id="grid"></main>
+<p class="note">ပုံတွေက စတိုင်တစ်ခုချင်းကို ကိုယ်တိုင်ဆွဲထားတာပါ — တကယ့်လူ မဟုတ်ပါ။ “▶️ YouTube” နဲ့ ကြော်ငြာအစစ်တွေ ကြည့်နိုင်ပါတယ်။ စတိုင်ကိုပဲ ယူပါ — တကယ့် မင်းသမီး၊ မင်းသားရဲ့ မျက်နှာ၊ အသံ မယူပါနဲ့။</p>
+
+<div class="tray"><div class="tray-in">
+  <div class="grow">
+    <h4>Prompt ပေါင်းစပ်</h4>
+    <div class="pieces" id="pieces"><span class="hint">ကင်မရာ စတိုင်၊ ဝတ်စုံ၊ လှုပ်ရှားမှု တစ်ခုစီမှာ “+ ထည့်” နှိပ်ပါ။</span></div>
+    <textarea id="out" placeholder="ပေါင်းထားတဲ့ prompt ဒီမှာ ပေါ်ပါမယ် — ပြင်လို့ရပါတယ်။"></textarea>
+    <label><input type="checkbox" id="ref" checked> ပစ္စည်းပုံအစစ်နဲ့ သုံးမယ် (ရွှေထည် အပို မထည့်)</label>
+  </div>
+  <div class="side">
+    <button class="btn pri" id="copyAll">📋 Prompt ကူး</button>
+    <button class="btn" id="clear">ရှင်း</button>
+  </div>
+</div></div>
+<div class="toast" id="toast">ကူးပြီးပါပြီ</div>
+
+<script>
+const ERAS = {
+  e1:{n:"1950s–1962", s:"ရွှေခေတ်"},
+  e2:{n:"1962–1988", s:"ယဉ်ကျေးခေတ်"},
+  e3:{n:"1990s–2010", s:"တီဗီ ကြော်ငြာခေတ်"},
+  e4:{n:"2011–2020", s:"ရုပ်ရှင်ဆန်"},
+  e5:{n:"2021–ဒီနေ့", s:"TikTok နဲ့ Live"}
+};
+const TYPES = {dress:"အမျိုးသမီး ဝတ်စုံ", men:"အမျိုးသား ဝတ်စုံ", motion:"လှုပ်ရှားမှု", camera:"ကင်မရာ စတိုင်"};
+const ERA_LOOK = {
+  e1:{frame:"sepia", ratio:"r45", bg:"#cdb48a"},
+  e2:{frame:"faded", ratio:"r43", bg:"#d8c9a8"},
+  e3:{frame:"glow",  ratio:"r43", bg:"#f3c9d4"},
+  e4:{frame:"cinema",ratio:"r169",bg:"#e9d3b0"},
+  e5:{frame:"phone", ratio:"r916",bg:"#e8e1d6"}
+};
+const REF = {
+  e1:"Burmese film 1950s actress",
+  e2:"မြန်မာ ရုပ်ရှင် ၁၉၇၀",
+  e3:"မြန်မာ ကြော်ငြာ ဟောင်း 2000",
+  e4:"Myanmar TVC commercial 2016",
+  e5:"ရွှေ live ရောင်း tiktok"
+};
+
+// fig options: top, skirt, pat, sleeve(long|three|short), hair(bun|waves|tied), flowers, gold(0-3), tiara, pose, male, cap(gaung baung color)
+const D = [
+  // WOMEN'S DRESS
+  {t:"dress",e:"e1",title:"Golden-age glamour",mm:"ရွှေခေတ် ထဘီ+အင်္ကျီ",
+   desc:"Sheer fitted eingyi, long silk acheik htamein, high bun with jasmine, gold set. Classic film-poster star.",
+   keys:"eingyi · acheik htamein · jasmine bun · gold necklace",
+   prompt:"a young Myanmar woman in a sheer white fitted eingyi blouse and a long maroon silk acheik-pattern htamein, jasmine flowers in a high hair bun, gold necklace and earrings",
+   fig:{top:"#f6efe2",skirt:"#7b1e2b",pat:"acheik",sleeve:"long",hair:"bun",flowers:"#fff",gold:2,pose:"stand"}},
+  {t:"dress",e:"e1",title:"1960s modern nylon",mm:"ခေတ်ဆန် နိုင်လွန်",
+   desc:"New synthetic fabrics sold as modern: short sleeves, plain smooth htamein, soft waves.",
+   keys:"short sleeves · plain htamein · waved hair",
+   prompt:"a Myanmar woman in a smooth pastel short-sleeve blouse and a plain fitted htamein, soft 1960s waved hair, small gold earrings",
+   fig:{top:"#9fc6c9",skirt:"#3d5a73",pat:"plain",sleeve:"short",hair:"waves",gold:1,pose:"stand"}},
+  {t:"dress",e:"e2",title:"Modest portrait",mm:"ယဉ်ကျေး ဝတ်စုံ",
+   desc:"Covered shoulders, long sleeves, simple bun, small jewellery. Calm and respectful.",
+   keys:"long sleeves · covered · simple bun · thin chain",
+   prompt:"a Myanmar woman in a modest long-sleeve cream eingyi and a plain navy htamein, neat hair bun, thin gold chain and stud earrings",
+   fig:{top:"#efe6d4",skirt:"#2c3e63",pat:"plain",sleeve:"long",hair:"bun",gold:1,pose:"stand"}},
+  {t:"dress",e:"e2",title:"1980s matching batik set",mm:"ပါတိတ် အစုံ",
+   desc:"Top and htamein cut from the same batik print, a big 1980s favourite.",
+   keys:"batik · same print top & skirt · waves",
+   prompt:"a Myanmar woman in a matching 1980s batik outfit, blouse and htamein in the same brown and orange batik print, shoulder-length waved hair, one gold bangle",
+   fig:{top:"#b5652c",skirt:"#b5652c",pat:"batik",topPat:true,sleeve:"three",hair:"waves",gold:1,pose:"stand"}},
+  {t:"dress",e:"e3",title:"Jingle star silk set",mm:"ပိုး ထဘီ အရောင်တောက်",
+   desc:"Bright pink silk set, big hair with flowers, strong lipstick. Built to pop on 1990s TV.",
+   keys:"bright silk · flowers · full make-up",
+   prompt:"a smiling Myanmar actress in a bright pink silk eingyi and htamein set, big styled hair bun with flowers, full make-up with red lipstick, gold necklace and earrings",
+   fig:{top:"#f06aa0",skirt:"#d22f78",pat:"acheik",sleeve:"long",hair:"bun",flowers:"#ffd84d",gold:2,pose:"stand",lips:"#c4102b"}},
+  {t:"dress",e:"e3",title:"Gold jewellery queen",mm:"ရွှေ ကြော်ငြာ မင်းသမီး",
+   desc:"Full heavy gold set plus a tiara, red and gold traditional dress, soft focus. The classic gold-shop ad.",
+   keys:"tiara · full gold set · bangles · red & gold",
+   prompt:"a Myanmar actress in a red and gold traditional silk eingyi and htamein, a small gold tiara, a full set of heavy gold jewellery with layered necklaces, earrings, bangles and rings",
+   fig:{top:"#c21d2c",skirt:"#8e1020",pat:"acheik",sleeve:"long",hair:"bun",gold:3,tiara:true,pose:"touch",spark:true}},
+  {t:"dress",e:"e4",title:"Modern pastel lace",mm:"လေ့စ် အင်္ကျီ",
+   desc:"Slim-cut traditional set in lace or chiffon, pastel colours, loose waves, one statement piece.",
+   keys:"lace · pastel · slim cut · one statement piece",
+   prompt:"a Myanmar woman in a slim modern pastel blush lace eingyi and fitted htamein, loose soft waves, one elegant gold statement necklace",
+   fig:{top:"#f2d4cf",skirt:"#d9a9a3",pat:"lace",topPat:true,sleeve:"three",hair:"waves",gold:2,pose:"stand"}},
+  {t:"dress",e:"e4",title:"Thingyan festival look",mm:"သင်္ကြန် ဝတ်စုံ",
+   desc:"White eingyi, yellow padauk flowers in hair, light htamein. Used for New Year and festive ads.",
+   keys:"white eingyi · padauk flowers · festive",
+   prompt:"a Myanmar woman in a white eingyi and a light green htamein, bright yellow padauk flowers in her hair, festive Thingyan mood, small gold earrings",
+   fig:{top:"#ffffff",skirt:"#7fb07a",pat:"stripe",sleeve:"three",hair:"bun",flowers:"#f6c400",gold:1,pose:"stand"}},
+  {t:"dress",e:"e5",title:"Live seller everyday",mm:"Live ရောင်းသူ",
+   desc:"Simple top and htamein so the gold stands out. Hair tied back to show earrings.",
+   keys:"plain outfit · hair tied · gold on display",
+   prompt:"a friendly Myanmar woman in a simple plain top and everyday htamein, hair tied back to show her earrings, wearing several gold pieces on display",
+   fig:{top:"#2f2f36",skirt:"#5b4a3a",pat:"plain",sleeve:"short",hair:"tied",gold:3,pose:"hold",spark:true}},
+
+  // MEN
+  {t:"men",e:"e1",title:"Formal taikpon & gaung baung",mm:"တိုက်ပုံ + ခေါင်းပေါင်း",
+   desc:"White taikpon jacket, silk paso, gaung baung headwrap. Leading-man formal.",
+   keys:"taikpon · silk paso · gaung baung",
+   prompt:"a Myanmar man in a white taikpon jacket, a silk paso and a pink gaung baung headwrap",
+   fig:{male:true,top:"#f4efe4",skirt:"#6a3d8a",pat:"check",cap:"#e9a3b8",pose:"stand"}},
+  {t:"men",e:"e3",title:"Wedding couple groom",mm:"မင်္ဂလာ သတို့သား",
+   desc:"Cream taikpon, gold-toned silk paso, gaung baung. Used in wedding and family ads.",
+   keys:"wedding · taikpon · gold paso",
+   prompt:"a smiling Myanmar groom in a cream taikpon jacket, a gold-toned silk paso and a gaung baung",
+   fig:{male:true,top:"#f1e6cf",skirt:"#c99a3a",pat:"acheik",cap:"#f1e6cf",pose:"stand"}},
+  {t:"men",e:"e5",title:"Casual shirt & longyi",mm:"ရှပ်အင်္ကျီ + လုံချည်",
+   desc:"Everyday shirt or polo with a check longyi. Relaxed, talks to the phone.",
+   keys:"shirt · check longyi · casual",
+   prompt:"a Myanmar man in a casual short-sleeve shirt and a check longyi",
+   fig:{male:true,top:"#4c7aa6",skirt:"#3b4b3a",pat:"check",sleeve:"short",pose:"stand"}},
+
+  // MOTIONS
+  {t:"motion",e:"e1",title:"Portrait head turn",mm:"ခေါင်း လှည့်",tag:"↺ head turn",
+   desc:"Profile to camera, eyes lift, soft smile. Keep it tiny and slow.",
+   keys:"slow · subtle · 4–6 s",
+   prompt:"she slowly turns her head from profile to the camera, eyes lift, a soft smile",
+   fig:{top:"#f6efe2",skirt:"#7b1e2b",pat:"acheik",sleeve:"long",hair:"bun",flowers:"#fff",gold:2,pose:"stand",look:"side"}},
+  {t:"motion",e:"e2",title:"Polite greeting bow",mm:"ဦးညွှတ် နှုတ်ဆက်",tag:"↓ bow",
+   desc:"Hands folded in front, small bow, warm smile.",
+   keys:"respectful · hands folded",
+   prompt:"hands folded in front, she gives a small respectful bow and a warm smile",
+   fig:{top:"#efe6d4",skirt:"#2c3e63",pat:"plain",sleeve:"long",hair:"bun",gold:1,pose:"fold"}},
+  {t:"motion",e:"e3",title:"Jingle lip-sync sway",mm:"သီချင်း ဆို",tag:"♪ sing",
+   desc:"Sings the brand song to camera and sways side to side.",
+   keys:"lip-sync · sway · big smile",
+   prompt:"she sings cheerfully to the camera with a big smile and sways gently side to side",
+   fig:{top:"#f06aa0",skirt:"#d22f78",pat:"acheik",sleeve:"long",hair:"bun",flowers:"#ffd84d",gold:2,pose:"present",lips:"#c4102b"}},
+  {t:"motion",e:"e3",title:"Open-hand present",mm:"လက်ဖြန့် ပြ",tag:"⇆ present",
+   desc:"Both palms open toward the product, like showing it to the viewer.",
+   keys:"both palms · toward product",
+   prompt:"she opens both palms toward the gold necklace, presenting it to the viewer",
+   fig:{top:"#c21d2c",skirt:"#8e1020",pat:"acheik",sleeve:"long",hair:"bun",gold:3,tiara:true,pose:"present",spark:true}},
+  {t:"motion",e:"e3",title:"Htamein spin",mm:"လှည့်ကွက်",tag:"↻ spin",
+   desc:"Slow half spin; the silk htamein flows and the gold catches light.",
+   keys:"half spin · fabric flow",
+   prompt:"she does a slow half spin, the silk htamein flows and her gold catches the light",
+   fig:{top:"#f06aa0",skirt:"#d22f78",pat:"acheik",sleeve:"long",hair:"bun",flowers:"#ffd84d",gold:2,pose:"spin",spark:true}},
+  {t:"motion",e:"e3",title:"Necklace touch",mm:"ဆွဲကြိုး ကိုင်",tag:"✦ touch",
+   desc:"Fingertips lightly touch the necklace, look down, then up to camera. Works in every era.",
+   keys:"all eras · fingertips · look down-up",
+   prompt:"her fingertips lightly touch her gold necklace, she looks down, then up to the camera",
+   fig:{top:"#c21d2c",skirt:"#8e1020",pat:"acheik",sleeve:"long",hair:"bun",gold:3,pose:"touch",spark:true}},
+  {t:"motion",e:"e4",title:"Earring reveal",mm:"နားကပ် ပြ",tag:"✦ reveal",
+   desc:"Tucks hair behind ear to reveal a gold earring, then looks at camera.",
+   keys:"hair tuck · close-up",
+   prompt:"she tucks her hair behind her ear to reveal a gold earring, then looks at the camera",
+   fig:{top:"#f2d4cf",skirt:"#d9a9a3",pat:"lace",topPat:true,sleeve:"three",hair:"waves",gold:2,pose:"ear",spark:true}},
+  {t:"motion",e:"e4",title:"Walk and turn",mm:"လမ်းလျှောက် လှည့်",tag:"→ walk",
+   desc:"Walks toward camera, stops, turns a shoulder. Lifestyle-brand feel.",
+   keys:"walk · stop · shoulder turn",
+   prompt:"she walks toward the camera, stops and turns her shoulder with a confident smile",
+   fig:{top:"#f2d4cf",skirt:"#d9a9a3",pat:"lace",topPat:true,sleeve:"three",hair:"waves",gold:1,pose:"walk"}},
+  {t:"motion",e:"e4",title:"Slow-motion lift",mm:"နှေးကွေး မ",tag:"↑ lift",
+   desc:"Lifts a gold necklace into backlight in slow motion. The hero product moment.",
+   keys:"slow motion · backlight · hero shot",
+   prompt:"she lifts a gold necklace up into warm backlight in slow motion",
+   fig:{top:"#f2d4cf",skirt:"#d9a9a3",pat:"lace",topPat:true,sleeve:"three",hair:"waves",gold:1,pose:"lift",spark:true}},
+  {t:"motion",e:"e5",title:"Wrist turn sparkle",mm:"လက်ကောက် လှည့်ပြ",tag:"↻ wrist",
+   desc:"Slowly rotates the wrist so bangles sparkle under the ring light.",
+   keys:"bangles · ring light · slow",
+   prompt:"she slowly rotates her wrist so her gold bangles sparkle under the ring light",
+   fig:{top:"#2f2f36",skirt:"#5b4a3a",pat:"plain",sleeve:"short",hair:"tied",gold:3,pose:"wrist",spark:true}},
+  {t:"motion",e:"e5",title:"Hold to lens",mm:"ကင်မရာ နား ကပ်ပြ",tag:"⤢ hold",
+   desc:"Holds the piece right up to the phone, then pulls back and smiles.",
+   keys:"talk to phone · close · friendly",
+   prompt:"she holds the gold piece close to the phone lens, then pulls back and smiles while talking to the viewer",
+   fig:{top:"#2f2f36",skirt:"#5b4a3a",pat:"plain",sleeve:"short",hair:"tied",gold:3,pose:"hold",spark:true}},
+  {t:"motion",e:"e5",title:"Ring slip-on (hands only)",mm:"လက်စွပ် ဝတ်",tag:"◎ hands",
+   desc:"Macro of hands on velvet; a ring slides on. No face needed.",
+   keys:"hands only · macro · velvet tray",
+   prompt:"macro close-up of a woman's hands on a dark velvet tray, a gold ring slides onto her finger, no face",
+   fig:{hands:true}},
+
+  // CAMERA LOOKS
+  {t:"camera",e:"e1",title:"Hand-tinted studio portrait",mm:"ရှေးဟောင်း ဓာတ်ပုံ",tag:"4:5 still",
+   desc:"Sepia or hand-tinted print, side key light, painted backdrop, film grain. Locked camera, slow push-in.",
+   keys:"sepia · grain · locked-off · push-in",
+   prompt:"Shot as a hand-tinted 1950s Burmese studio portrait, soft side key light, painted floral backdrop, film grain, locked camera with a slow push-in",
+   fig:{top:"#f6efe2",skirt:"#7b1e2b",pat:"acheik",sleeve:"long",hair:"bun",flowers:"#fff",gold:2,pose:"stand"}},
+  {t:"camera",e:"e2",title:"Faded 1980s film",mm:"အရောင်မှိန် ရုပ်ရှင်",tag:"4:3",
+   desc:"Warm yellow cast, flat light, plain room, slow zoom, long 4–6 second holds.",
+   keys:"faded colour · flat light · slow zoom",
+   prompt:"Shot on faded 1980s colour film, warm yellow cast, flat even light, simple room set, slow zoom, long steady holds",
+   fig:{top:"#b5652c",skirt:"#b5652c",pat:"batik",topPat:true,sleeve:"three",hair:"waves",gold:1,pose:"fold"}},
+  {t:"camera",e:"e3",title:"2000s TV commercial glow",mm:"တီဗီ ကြော်ငြာ ဟောင်း",tag:"4:3 + karaoke",
+   desc:"Soft diffusion glow, high-key light, saturated colour, sparkle on gold, karaoke subtitles.",
+   keys:"glow filter · high-key · karaoke subs",
+   prompt:"Shot as an early-2000s Myanmar TV commercial, 4:3, soft diffusion glow, bright high-key light, saturated colours, star-burst sparkle on the gold, karaoke-style Burmese subtitles",
+   fig:{top:"#c21d2c",skirt:"#8e1020",pat:"acheik",sleeve:"long",hair:"bun",gold:3,tiara:true,pose:"present",spark:true},karaoke:true},
+  {t:"camera",e:"e4",title:"Cinematic brand film",mm:"ရုပ်ရှင်ဆန် ကြော်ငြာ",tag:"16:9",
+   desc:"Shallow depth of field, golden-hour backlight, dolly moves, gentle slow motion, warm grade.",
+   keys:"16:9 · shallow focus · golden hour · dolly",
+   prompt:"Shot as a cinematic 16:9 jewellery commercial, shallow depth of field, golden-hour backlight, slow dolly in, gentle slow motion, warm colour grade",
+   fig:{top:"#f2d4cf",skirt:"#d9a9a3",pat:"lace",topPat:true,sleeve:"three",hair:"waves",gold:2,pose:"lift",spark:true}},
+  {t:"camera",e:"e5",title:"Phone vertical / live",mm:"ဖုန်း ဒေါင်လိုက်",tag:"9:16",
+   desc:"Vertical phone video, ring-light catchlights, handheld shake, jump cuts, big Burmese captions.",
+   keys:"9:16 · ring light · handheld · captions",
+   prompt:"Shot as a vertical 9:16 phone video, ring-light catchlights, slight handheld shake, jump cuts every 1 to 2 seconds, big Burmese captions",
+   fig:{top:"#2f2f36",skirt:"#5b4a3a",pat:"plain",sleeve:"short",hair:"tied",gold:3,pose:"hold",spark:true}}
+];
+D.forEach((d,i)=>d.id="c"+i);
+// Shwe Mi: the bot's button for each card, and a prompt without extra jewellery for use with the real product photo (the bot's own wording)
+const MEN="🎞 Sequence က အမျိုးသမီး မော်ဒယ်ပဲ — 📺 Drama / Studio မှာ ကူးသုံးပါ";
+const BOT=[
+ ["👗 🎞 ၁၉၅၀ ရွှေခေတ်","a young Myanmar woman in a sheer white fitted eingyi blouse and a long maroon silk acheik-pattern htamein, jasmine flowers in a high hair bun"],
+ ["👗 🩵 ၁၉၆၀ နိုင်လွန်","a Myanmar woman in a smooth pastel short-sleeve blouse and a plain fitted htamein, soft 1960s waved hair"],
+ ["👗 🤎 ယဉ်ကျေး ဝတ်စုံ","a Myanmar woman in a modest long-sleeve cream eingyi and a plain navy htamein, neat hair bun"],
+ ["👗 🟠 ၁၉၈၀ ပါတိတ်","a Myanmar woman in a matching 1980s batik outfit, blouse and htamein in the same brown and orange batik print, shoulder-length waved hair"],
+ ["👗 💗 ၂၀၀၀ ပိုးအရောင်တောက်","a smiling Myanmar actress in a bright pink silk eingyi and htamein set, big styled hair bun with flowers, full make-up with red lipstick"],
+ ["👗 ❤️ ရွှေကြော်ငြာ မင်းသမီး","a Myanmar actress in a red and gold traditional silk eingyi and htamein, hair in a high bun"],
+ ["👗 🌷 ခေတ်ပေါ် လေ့စ်","a Myanmar woman in a slim modern pastel blush lace eingyi and fitted htamein, loose soft waves"],
+ ["👗 🌼 သင်္ကြန် အဖြူ","a Myanmar woman in a white eingyi and a light green htamein, bright yellow padauk flowers in her hair, festive Thingyan mood"],
+ ["👗 📱 Live ရောင်းသူ","a friendly Myanmar woman in a simple plain top and everyday htamein, hair tied back"],
+ [MEN],[MEN],[MEN],
+ ["🎬 ↺ ခေါင်း လှည့်"],["🎬 🙏 ဦးညွှတ် နှုတ်ဆက်"],["🎬 ♪ သီချင်း ဆို"],
+ ["🎬 🤲 လက်ဖြန့် ပြ","she opens both palms toward the jewellery she wears, presenting it to the viewer"],
+ ["🎬 💃 ထဘီ လှည့်"],
+ ["🎬 ✦ လက်ဖျားနဲ့ ထိ","her fingertips lightly touch the jewellery she wears, she looks down, then up to the camera"],
+ ["🎬 👂 နားကပ် ပြ","she tucks her hair behind her ear to show the jewellery, then looks at the camera"],
+ ["🎬 🚶 လမ်းလျှောက် လှည့်"],
+ ["🎬 ↑ နှေးကွေး ပြ","in slow motion she raises a hand to the jewellery she wears and lifts it gently into warm backlight"],
+ ["🎬 ↻ လက်ကောက် လှည့်ပြ","she slowly rotates her wrist so the gold on it sparkles in the light"],
+ ["🎬 📱 ကင်မရာနား ကပ်ပြ","she brings the jewellery close to the phone lens, then pulls back and smiles while talking to the viewer"],
+ ["🎬 💍 လက်သီးသန့် (မျက်နှာမပါ)","macro close-up of a woman's hands on a dark velvet tray as she shows the piece, no face"],
+ ["🎨 🕰 ၁၉၅၀ ဓာတ်ပုံ","Shot as a hand-tinted 1950s Burmese studio portrait, soft side key light, painted floral backdrop, film grain, locked camera with a slow push-in"],
+ ["🎨 📼 ၁၉၈၀ ရုပ်ရှင်","Shot on faded 1980s colour film, warm yellow cast, flat even light, simple room set, slow zoom, long steady holds"],
+ ["🎨 📺 ၂၀၀၀ တီဗီကြော်ငြာ","Shot as an early-2000s Myanmar TV commercial, soft diffusion glow, bright high-key light, saturated colours, a little star-burst sparkle on the gold"],
+ ["🎨 🌇 Brand film","Shot as a cinematic jewellery commercial, shallow depth of field, golden-hour backlight, slow dolly in, gentle slow motion, warm colour grade"],
+ ["🎨 📱 ဖုန်း Live","Shot as a vertical phone video, ring-light catchlights, slight handheld shake"]];
+D.forEach((d,i)=>{d.bot=(BOT[i]||[""])[0];d.bare=(BOT[i]||[])[1]||d.prompt;});
+
+// ---------- SVG figure ----------
+let uid=0;
+const GOLD="#d4a23a", GOLDL="#f3d27a";
+function arm(x0,y0,x1,y1,sleeve,top,skin){
+  const f = sleeve==="long"?0.92: sleeve==="three"?0.62: sleeve==="short"?0.3:0;
+  const mx=x0+(x1-x0)*f, my=y0+(y1-y0)*f;
+  return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>`+
+    (f?`<line x1="${x0}" y1="${y0}" x2="${mx}" y2="${my}" stroke="${top}" stroke-width="10.5" stroke-linecap="round"/>`:"")+
+    `<circle cx="${x1}" cy="${y1}" r="4.2" fill="${skin}"/>`;
+}
+function spark(x,y,s){s=s||4;return `<path d="M${x} ${y-s}L${x+s*.25} ${y-s*.25}L${x+s} ${y}L${x+s*.25} ${y+s*.25}L${x} ${y+s}L${x-s*.25} ${y+s*.25}L${x-s} ${y}L${x-s*.25} ${y-s*.25}Z" fill="#fff8d6" opacity=".95"/>`;}
+function pattern(id,pat,col){
+  const lite="rgba(255,255,255,.38)", dark="rgba(0,0,0,.18)";
+  if(pat==="acheik") return `<pattern id="${id}" width="16" height="9" patternUnits="userSpaceOnUse"><rect width="16" height="9" fill="${col}"/><path d="M0 4.5 Q4 0 8 4.5 T16 4.5" stroke="${GOLDL}" stroke-width="1.4" fill="none" opacity=".75"/></pattern>`;
+  if(pat==="batik") return `<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${col}"/><circle cx="6" cy="6" r="3" fill="none" stroke="#f3d9a4" stroke-width="1.2"/><circle cx="0" cy="0" r="1.5" fill="#5a2a10"/><circle cx="12" cy="12" r="1.5" fill="#5a2a10"/></pattern>`;
+  if(pat==="lace") return `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${col}"/><circle cx="4" cy="4" r="2.4" fill="none" stroke="${lite}" stroke-width="1"/></pattern>`;
+  if(pat==="check") return `<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${col}"/><path d="M0 0H10M0 0V10" stroke="${dark}" stroke-width="2.5"/><path d="M5 0V10" stroke="${lite}" stroke-width="1"/></pattern>`;
+  if(pat==="stripe") return `<pattern id="${id}" width="10" height="7" patternUnits="userSpaceOnUse"><rect width="10" height="7" fill="${col}"/><path d="M0 3.5H10" stroke="${lite}" stroke-width="1.5"/></pattern>`;
+  return `<pattern id="${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="${col}"/></pattern>`;
+}
+function hands(bg){
+  return `<svg class="fig" viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="200" fill="#241a22"/>
+  <rect x="10" y="110" width="100" height="80" rx="8" fill="#3b1f2e"/>
+  <path d="M20 200 L38 120 Q44 104 54 112 L56 150 Z" fill="#d9a77c"/>
+  <rect x="44" y="80" width="10" height="44" rx="5" fill="#d9a77c" transform="rotate(-10 49 102)"/>
+  <rect x="56" y="76" width="10" height="50" rx="5" fill="#d9a77c"/>
+  <rect x="68" y="82" width="10" height="44" rx="5" fill="#d9a77c" transform="rotate(8 73 104)"/>
+  <path d="M38 200 L44 124 Q60 112 80 124 L86 200Z" fill="#d9a77c"/>
+  <ellipse cx="61" cy="98" rx="8" ry="4" fill="none" stroke="${GOLD}" stroke-width="3.2"/>
+  <circle cx="61" cy="94" r="2.6" fill="#fff3c0"/>
+  <ellipse cx="62" cy="166" rx="27" ry="5" fill="none" stroke="${GOLD}" stroke-width="3"/>
+  ${spark(70,92,5)}${spark(48,160,4)}${spark(90,150,3)}
+  </svg>`;
+}
+function fig(o, bg){
+  if(o.hands) return hands(bg);
+  const id="p"+(uid++), id2="q"+(uid++);
+  const skin=o.skin||"#d9a77c", hair="#1d1512";
+  const pose=o.pose||"stand";
+  let s=`<svg class="fig" viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg"><defs>${pattern(id,o.pat||"plain",o.skirt)}${pattern(id2,o.topPat?o.pat:"plain",o.top)}</defs>`;
+  s+=`<rect width="120" height="200" fill="${bg}"/>`;
+  s+=`<ellipse cx="60" cy="192" rx="34" ry="5" fill="rgba(0,0,0,.12)"/>`;
+  // back hair
+  if(!o.male && o.hair==="waves") s+=`<path d="M45 38 Q42 66 50 72 L70 72 Q78 66 75 38 Z" fill="${hair}"/>`;
+  // skirt
+  if(o.male){
+    s+=`<path d="M43 102 L77 102 L76 188 L44 188 Z" fill="url(#${id})"/>`;
+  }else if(pose==="spin"){
+    s+=`<path d="M44 98 L76 98 Q96 140 102 184 Q60 194 18 184 Q24 140 44 98 Z" fill="url(#${id})"/>`;
+  }else if(pose==="walk"){
+    s+=`<path d="M44 98 L76 98 L84 188 L40 186 Z" fill="url(#${id})"/><path d="M60 120 L66 188" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/>`;
+  }else{
+    s+=`<path d="M44 98 L76 98 L81 188 L39 188 Z" fill="url(#${id})"/>`;
+  }
+  s+=`<ellipse cx="50" cy="190" rx="6" ry="2.6" fill="#3a2a20"/><ellipse cx="70" cy="190" rx="6" ry="2.6" fill="#3a2a20"/>`;
+  // arms by pose
+  const L={stand:[34,116],fold:[56,104],present:[20,96],touch:[34,116],spin:[18,84],ear:[34,116],walk:[38,112],lift:[34,116],wrist:[34,116],hold:[34,116]}[pose]||[34,116];
+  const R={stand:[86,116],fold:[64,104],present:[100,96],touch:[64,66],spin:[102,84],ear:[73,44],walk:[84,104],lift:[88,34],wrist:[92,74],hold:[90,58]}[pose]||[86,116];
+  const sleeve=o.male?"long":(o.sleeve||"long");
+  // torso
+  if(o.male){
+    s+=`<path d="M40 60 Q60 55 80 60 L80 106 L40 106 Z" fill="url(#${id2})"/><path d="M60 60 L60 106" stroke="rgba(0,0,0,.18)"/><circle cx="60" cy="72" r="1.2" fill="#999"/><circle cx="60" cy="84" r="1.2" fill="#999"/><circle cx="60" cy="96" r="1.2" fill="#999"/>`;
+  }else{
+    s+=`<path d="M42 60 Q60 55 78 60 L76 99 L44 99 Z" fill="url(#${id2})"/>`;
+  }
+  s+=arm(43,63,L[0],L[1],sleeve,o.top,skin)+arm(77,63,R[0],R[1],sleeve,o.top,skin);
+  // neck & head
+  s+=`<rect x="55.5" y="51" width="9" height="10" fill="${skin}"/>`;
+  const hx=o.look==="side"?57:60;
+  s+=`<circle cx="${hx}" cy="41" r="13" fill="${skin}"/>`;
+  // face
+  if(o.look==="side"){
+    s+=`<circle cx="52" cy="41" r="1.2" fill="#2a1a12"/><path d="M49 47 Q51 48.5 53 47" stroke="${o.lips||"#a8404a"}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  }else{
+    s+=`<circle cx="55" cy="41" r="1.2" fill="#2a1a12"/><circle cx="65" cy="41" r="1.2" fill="#2a1a12"/><path d="M56.5 47 Q60 49.5 63.5 47" stroke="${o.lips||"#a8404a"}" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="53" cy="45" r="2" fill="#e88a8a" opacity=".35"/><circle cx="67" cy="45" r="2" fill="#e88a8a" opacity=".35"/>`;
+  }
+  // hair / headwear
+  if(o.male){
+    s+=`<path d="M47 38 Q48 27 60 27 Q72 27 73 38 Q66 31 60 31 Q54 31 47 38Z" fill="${hair}"/>`;
+    if(o.cap) s+=`<ellipse cx="60" cy="31" rx="15" ry="6.5" fill="${o.cap}"/><path d="M45 33 Q60 38 75 33" stroke="rgba(0,0,0,.15)" fill="none"/><ellipse cx="76" cy="31" rx="4" ry="6" fill="${o.cap}" transform="rotate(25 76 31)"/>`;
+  }else{
+    s+=`<path d="M${hx-13} 40 Q${hx-12} 26 ${hx} 26 Q${hx+12} 26 ${hx+13} 40 Q${hx+8} 31 ${hx} 31 Q${hx-8} 31 ${hx-13} 40Z" fill="${hair}"/>`;
+    if(o.hair==="bun"){ s+=`<circle cx="${hx}" cy="22" r="7.5" fill="${hair}"/>`; }
+    if(o.hair==="tied"){ s+=`<circle cx="${hx+11}" cy="28" r="5" fill="${hair}"/><path d="M${hx+13} 30 Q${hx+20} 44 ${hx+15} 54" stroke="${hair}" stroke-width="4" fill="none" stroke-linecap="round"/>`; }
+    if(o.flowers){ s+=`<circle cx="${hx-7}" cy="21" r="3" fill="${o.flowers}"/><circle cx="${hx+7}" cy="21" r="3" fill="${o.flowers}"/><circle cx="${hx}" cy="15" r="2.6" fill="${o.flowers}"/>`; }
+    if(o.tiara){ s+=`<path d="M${hx-10} 30 L${hx-7} 24 L${hx-4} 28 L${hx} 21 L${hx+4} 28 L${hx+7} 24 L${hx+10} 30 Z" fill="${GOLD}" stroke="${GOLDL}" stroke-width=".6"/><circle cx="${hx}" cy="25" r="1.3" fill="#e2384f"/>`; }
+  }
+  // gold
+  const g=o.gold||0;
+  if(g>=1) s+=`<path d="M52 59 Q60 68 68 59" stroke="${GOLD}" stroke-width="2.2" fill="none"/>`;
+  if(g>=2) s+=`<circle cx="60" cy="66.5" r="2.6" fill="${GOLD}" stroke="${GOLDL}" stroke-width=".6"/><circle cx="${hx-13}" cy="46" r="1.9" fill="${GOLD}"/><circle cx="${hx+13}" cy="46" r="1.9" fill="${GOLD}"/>`;
+  if(g>=3){
+    s+=`<path d="M49 59 Q60 77 71 59" stroke="${GOLD}" stroke-width="2.6" fill="none"/><path d="M47 60 Q60 84 73 60" stroke="${GOLDL}" stroke-width="1.6" fill="none"/>`;
+    const bw=(p,q)=>{const x=p[0]+(p[0]-q[0])*-.12, y=p[1]+(p[1]-q[1])*-.12;return `<circle cx="${x}" cy="${y}" r="4.6" fill="none" stroke="${GOLD}" stroke-width="2.2"/>`;};
+    s+=bw(L,[43,63])+bw(R,[77,63]);
+  }
+  if(pose==="lift") s+=`<path d="M82 36 Q88 52 94 36" stroke="${GOLD}" stroke-width="2.4" fill="none"/><circle cx="88" cy="45" r="2.4" fill="${GOLD}"/>`;
+  if(pose==="hold") s+=`<circle cx="91" cy="54" r="5" fill="none" stroke="${GOLD}" stroke-width="2.6"/>`;
+  if(o.spark){ s+=spark(66,70,4.5)+spark(R[0]+5,R[1]-6,3.5)+spark(hx-16,50,3); }
+  s+=`</svg>`;
+  return s;
+}
+function grain(){
+  const id="gn"+(uid++);
+  return `<svg class="grain" xmlns="http://www.w3.org/2000/svg"><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#${id})"/></svg>`;
+}
+function media(d){
+  const L=ERA_LOOK[d.e];
+  let inner=fig(d.fig, L.bg);
+  let over="";
+  if(L.frame==="sepia") over+=grain()+`<div class="vig"></div>`;
+  if(L.frame==="faded") over+=`<div class="vig" style="background:radial-gradient(ellipse at center,transparent 55%,rgba(120,90,30,.35))"></div>`;
+  if(L.frame==="cinema") over+=`<div class="letter" style="top:0"></div><div class="letter" style="bottom:0"></div>`;
+  if(L.frame==="phone") over+=`<div class="phoneui"><span class="live">LIVE</span><span class="eye">👁 1.2K</span><div class="side"><span>♥</span><span>💬</span><span>↗</span></div><div class="cap">ရွှေ ၂၂ ကာရက် 💛</div></div>`;
+  if(d.karaoke || (d.t==="motion"&&d.e==="e3"&&d.title.includes("Jingle"))) over+=`<div class="karaoke"><b>ရွှေမိ</b> ရွှေ… လှလှလေး ♪</div>`;
+  const tag=d.tag?`<span class="mtag">${d.tag}</span>`:"";
+  return `<div class="media"><div class="fr ${L.ratio} f-${L.frame}">${inner}${over}</div>${tag}</div>`;
+}
+
+// ---------- UI ----------
+const state={era:"all",type:"all",q:"",sel:[]};
+function chips(rowId,obj,key){
+  const row=document.getElementById(rowId);
+  const all=document.createElement("button");all.className="chip on";all.textContent="အားလုံး";all.dataset.v="all";row.appendChild(all);
+  for(const k in obj){const b=document.createElement("button");b.className="chip";b.dataset.v=k;b.textContent=typeof obj[k]==="string"?obj[k]:obj[k].n+" · "+obj[k].s;row.appendChild(b);}
+  row.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;state[key]=b.dataset.v;row.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));render();});
+}
+chips("eraRow",ERAS,"era");chips("typeRow",TYPES,"type");
+document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value.toLowerCase().trim();render();});
+
+function render(){
+  const g=document.getElementById("grid");
+  const list=D.filter(d=>(state.era==="all"||d.e===state.era)&&(state.type==="all"||d.t===state.type)&&
+    (!state.q||[d.title,d.mm,d.desc,d.keys,d.prompt,d.bot,ERAS[d.e].n,ERAS[d.e].s,TYPES[d.t]].join(" ").toLowerCase().includes(state.q)));
+  document.getElementById("count").textContent=list.length+" / "+D.length;
+  if(!list.length){g.innerHTML=`<div class="empty">မတွေ့ပါ — တခြား ခေတ်၊ အမျိုး၊ စကားလုံး နဲ့ ရှာကြည့်ပါ။</div>`;return;}
+  g.innerHTML=list.map(d=>{
+    const on=state.sel.includes(d.id);
+    return `<article class="card${on?" sel":""}" data-id="${d.id}">
+      ${media(d)}
+      <div class="body">
+        <div class="tags"><span class="tag">${ERAS[d.e].n}</span><span class="tag t">${TYPES[d.t]}</span></div>
+        <h3>${d.title}</h3>
+        <div class="mmname">${d.mm}</div>
+        <p class="desc">${d.desc}</p>
+        <p class="keys">${d.keys}</p>
+        <p class="bot">🤖 Bot: ${d.bot}</p>
+        <div class="prompt">${d.prompt}</div>
+        <div class="acts">
+          <button class="btn pri${on?" on":""}" data-act="add">${on?"✓ ထည့်ပြီး":"+ ထည့်"}</button>
+          <button class="btn" data-act="copy">ကူး</button>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(REF[d.e])}">▶️ YouTube</a>
+        </div>
+      </div></article>`;
+  }).join("");
+}
+document.getElementById("grid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const id=b.closest(".card").dataset.id, d=D.find(x=>x.id===id);
+  if(b.dataset.act==="copy"){copy(useRef()?d.bare:d.prompt);}
+  if(b.dataset.act==="add"){
+    state.sel=state.sel.includes(id)?state.sel.filter(x=>x!==id):[...state.sel,id];
+    render();tray();
+  }
+});
+function tray(){
+  const p=document.getElementById("pieces"), out=document.getElementById("out");
+  const items=state.sel.map(id=>D.find(x=>x.id===id));
+  if(!items.length){p.innerHTML=`<span class="hint">ကင်မရာ စတိုင်၊ ဝတ်စုံ၊ လှုပ်ရှားမှု တစ်ခုစီမှာ “+ ထည့်” နှိပ်ပါ။</span>`;out.value="";return;}
+  p.innerHTML=items.map(d=>`<span class="pc">${TYPES[d.t]}: ${d.mm}<button data-rm="${d.id}" title="ဖယ်">×</button></span>`).join("");
+  const P=d=>useRef()?d.bare:d.prompt;
+  const order={camera:0,dress:1,men:1,motion:2};
+  const sorted=[...items].sort((a,b)=>order[a.t]-order[b.t]);
+  const cam=sorted.filter(d=>d.t==="camera").map(P);
+  const who=sorted.filter(d=>d.t==="dress"||d.t==="men").map(P);
+  const mov=sorted.filter(d=>d.t==="motion").map(P);
+  let txt="";
+  if(cam.length) txt+=cam.join(". ")+". ";
+  if(who.length) txt+=(cam.length?"The scene shows ":"")+who.join(", and ")+". ";
+  if(mov.length) txt+=mov.map(m=>m.charAt(0).toUpperCase()+m.slice(1)).join(". Then ")+". ";
+  if(useRef()) txt+="The jewellery is exactly the gold piece from the reference photo, with the same design, stones and true gold colour; add no other jewellery. ";
+  txt+="Original model, not a real celebrity. 6 to 8 seconds.";
+  out.value=txt.replace(/\s+/g," ").trim();
+}
+document.getElementById("pieces").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;state.sel=state.sel.filter(x=>x!==b.dataset.rm);render();tray();});
+function useRef(){const c=document.getElementById("ref");return !c||c.checked;}
+document.getElementById("ref").addEventListener("change",tray);
+document.getElementById("copyAll").onclick=()=>{const v=document.getElementById("out").value;if(v)copy(v);};
+document.getElementById("clear").onclick=()=>{state.sel=[];render();tray();};
+function copy(t){
+  const done=()=>{const el=document.getElementById("toast");el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1100);};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done).catch(()=>fallback(t,done));}else fallback(t,done);
+}
+function fallback(t,done){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();done();}
+render();
+</script>
+</body>
+</html>
