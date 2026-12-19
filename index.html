@@ -54,6 +54,8 @@ details.asd{border-top:1px solid var(--line);padding:8px 0}details.asd:first-of-
 <main>
 <section id="home">
  <div class="c"><div class="t">💰 ဒီနေ့ ရွှေဈေး</div><div id="h_gold" class="m">…</div><button class="b g" data-go="img">ရွှေဈေး ထည့်ရန် →</button></div>
+ <div class="c" id="h_calc" hidden><div class="t">🗓 ဒီနေ့ ဗီဒီယို</div><div id="h_cal" class="m" style="white-space:pre-line">…</div><div id="h_cal_b"></div></div>
+ <div class="c"><div class="t">📸 Post အသစ်</div><div class="m">ပစ္စည်းပုံနဲ့ အချက်အလက် ထည့်ပြီး Post ပြင်ဆင်မယ်</div><button class="b g" data-go="prod">ပစ္စည်း ထည့်ရန် →</button></div>
  <div class="c"><div class="t">💵 ဒီနေ့ AI သုံးငွေ</div><div id="h_money" class="m">…</div>
   <div class="row" style="margin-top:6px"><input id="h_lim" inputmode="decimal" placeholder="3"><button class="b" style="flex:0 0 auto" id="h_lim_go">ကန့်သတ်ချက် ပြောင်း</button></div>
   <div class="m">ကန့်သတ်ချက် ကျော်မယ့်အလုပ်ဆို bot က ✅ ကျော်ပြီး ထုတ်မယ် ဆိုပြီး အရင်မေးပါတယ် (0 = မကန့်သတ်)</div>
@@ -368,6 +370,7 @@ function goTab(p){grpSync(p);document.querySelectorAll('nav button').forEach(x=>
 function kbHtml(rows){return '<div class="kb">'+rows.map(r=>r.map(b=>'<button class="'+(/\$/.test(b.t)?'paid':'')+(/^❌/.test(b.t)?' x':'')+'" data-cb="'+esc(b.cb)+'">'+esc(b.t)+'</button>').join('')).join('')+'</div>'}
 function drawAi(){
  if(!AI){['home','pai','vai','pc'].forEach(id=>{const e=$(id);if(e&&!e.dataset.old){e.dataset.old=1;e.insertAdjacentHTML('afterbegin','<div class="c warn">Google script ကို version 59 အထိ update လုပ်ရန် လိုပါသေးတယ်။</div>')}});return}
+ const C=AI.cal;$('h_calc').hidden=!C;if(C){$('h_cal').textContent='ရက် '+MMN(C.n)+'/၃၀ — '+C.t+(C.tt?'\n🎵 TikTok ရက် '+MMN(C.tt.n)+'/၃၀: '+C.tt.t:'');$('h_cal_b').innerHTML=(C.ok?'<button class="b" data-cb="'+esc(C.cb)+'">▶️ ဒီနေ့ ဗီဒီယို စမယ်</button>':'')+'<button class="b g" data-cb="g|p6|cal">🗓 ၃၀ ရက်</button>'}
  const gt=AI.gold?'✅ ဒီနေ့ ရွှေဈေး ၁ ကျပ်သား '+MMK(AI.gold)+' ကျပ်':'⚠️ ဒီနေ့ ရွှေဈေး မထည့်ရသေး — ပုံ/ဗီဒီယို/Post မထုတ်ပါ';
  $('gold_bar').innerHTML='<span class="'+(AI.gold?'ok':'warn')+'">'+esc(gt)+'</span>';$('h_gold').innerHTML='<span class="'+(AI.gold?'ok':'warn')+'">'+esc(gt)+'</span>';
  const M=AI.money||{};$('h_money').innerHTML='$'+(+M.spent||0).toFixed(2)+(M.limit?' / နေ့စဉ် ကန့်သတ်ချက် $'+(+M.limit).toFixed(2):' (ကန့်သတ်ချက် ပိတ်ထား)');if(document.activeElement!==$('h_lim'))$('h_lim').value=M.limit!=null?M.limit:'';
